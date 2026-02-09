@@ -33,9 +33,6 @@
             this.fitFusionDBv2DataSet = new fitFusionApp2.FitFusionDBv2DataSet();
             this.membersTableAdapter = new fitFusionApp2.FitFusionDBv2DataSetTableAdapters.MembersTableAdapter();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.fitFusionConnectionv2DataSet = new fitFusionApp2.FitFusionConnectionv2DataSet();
-            this.membersBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
-            this.membersTableAdapter1 = new fitFusionApp2.FitFusionConnectionv2DataSetTableAdapters.MembersTableAdapter();
             this.memberIDDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.titleDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.forenameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -51,11 +48,17 @@
             this.additionalPerksDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.paymentMethodDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.totalPaymentAmountDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.membersBindingSource1 = new System.Windows.Forms.BindingSource(this.components);
+            this.fitFusionConnectionv2DataSet = new fitFusionApp2.FitFusionConnectionv2DataSet();
+            this.membersTableAdapter1 = new fitFusionApp2.FitFusionConnectionv2DataSetTableAdapters.MembersTableAdapter();
+            this.btnWelcome_Exit = new System.Windows.Forms.Button();
+            this.btnConfirm = new System.Windows.Forms.Button();
+            this.btnAmend = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.membersBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fitFusionDBv2DataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.fitFusionConnectionv2DataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.membersBindingSource1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.fitFusionConnectionv2DataSet)).BeginInit();
             this.SuspendLayout();
             // 
             // membersBindingSource
@@ -93,26 +96,12 @@
             this.paymentMethodDataGridViewTextBoxColumn,
             this.totalPaymentAmountDataGridViewTextBoxColumn});
             this.dataGridView1.DataSource = this.membersBindingSource1;
-            this.dataGridView1.Location = new System.Drawing.Point(0, 0);
+            this.dataGridView1.Location = new System.Drawing.Point(2, 321);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(1526, 512);
+            this.dataGridView1.Size = new System.Drawing.Size(1042, 220);
             this.dataGridView1.TabIndex = 0;
-            // 
-            // fitFusionConnectionv2DataSet
-            // 
-            this.fitFusionConnectionv2DataSet.DataSetName = "FitFusionConnectionv2DataSet";
-            this.fitFusionConnectionv2DataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // membersBindingSource1
-            // 
-            this.membersBindingSource1.DataMember = "Members";
-            this.membersBindingSource1.DataSource = this.fitFusionConnectionv2DataSet;
-            // 
-            // membersTableAdapter1
-            // 
-            this.membersTableAdapter1.ClearBeforeFill = true;
             // 
             // memberIDDataGridViewTextBoxColumn
             // 
@@ -235,20 +224,82 @@
             this.totalPaymentAmountDataGridViewTextBoxColumn.Name = "totalPaymentAmountDataGridViewTextBoxColumn";
             this.totalPaymentAmountDataGridViewTextBoxColumn.Width = 125;
             // 
+            // membersBindingSource1
+            // 
+            this.membersBindingSource1.DataMember = "Members";
+            this.membersBindingSource1.DataSource = this.fitFusionConnectionv2DataSet;
+            // 
+            // fitFusionConnectionv2DataSet
+            // 
+            this.fitFusionConnectionv2DataSet.DataSetName = "FitFusionConnectionv2DataSet";
+            this.fitFusionConnectionv2DataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // membersTableAdapter1
+            // 
+            this.membersTableAdapter1.ClearBeforeFill = true;
+            // 
+            // btnWelcome_Exit
+            // 
+            this.btnWelcome_Exit.BackColor = System.Drawing.Color.MediumPurple;
+            this.btnWelcome_Exit.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.btnWelcome_Exit.FlatAppearance.BorderSize = 5;
+            this.btnWelcome_Exit.Font = new System.Drawing.Font("Arial Rounded MT Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnWelcome_Exit.Location = new System.Drawing.Point(720, 620);
+            this.btnWelcome_Exit.Margin = new System.Windows.Forms.Padding(4);
+            this.btnWelcome_Exit.Name = "btnWelcome_Exit";
+            this.btnWelcome_Exit.Size = new System.Drawing.Size(267, 60);
+            this.btnWelcome_Exit.TabIndex = 11;
+            this.btnWelcome_Exit.Text = "EXIT";
+            this.btnWelcome_Exit.UseVisualStyleBackColor = false;
+            // 
+            // btnConfirm
+            // 
+            this.btnConfirm.BackColor = System.Drawing.Color.MediumPurple;
+            this.btnConfirm.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.btnConfirm.FlatAppearance.BorderSize = 5;
+            this.btnConfirm.Font = new System.Drawing.Font("Arial Rounded MT Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnConfirm.ForeColor = System.Drawing.Color.Orange;
+            this.btnConfirm.Location = new System.Drawing.Point(387, 620);
+            this.btnConfirm.Margin = new System.Windows.Forms.Padding(4);
+            this.btnConfirm.Name = "btnConfirm";
+            this.btnConfirm.Size = new System.Drawing.Size(267, 60);
+            this.btnConfirm.TabIndex = 10;
+            this.btnConfirm.Text = "SIGN UP";
+            this.btnConfirm.UseVisualStyleBackColor = false;
+            // 
+            // btnAmend
+            // 
+            this.btnAmend.BackColor = System.Drawing.Color.MediumPurple;
+            this.btnAmend.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.btnAmend.FlatAppearance.BorderSize = 5;
+            this.btnAmend.Font = new System.Drawing.Font("Arial Rounded MT Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAmend.Location = new System.Drawing.Point(53, 620);
+            this.btnAmend.Margin = new System.Windows.Forms.Padding(4);
+            this.btnAmend.Name = "btnAmend";
+            this.btnAmend.Size = new System.Drawing.Size(267, 60);
+            this.btnAmend.TabIndex = 9;
+            this.btnAmend.Text = "AMEND";
+            this.btnAmend.UseVisualStyleBackColor = false;
+            // 
             // Confirmation
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1568, 553);
+            this.BackColor = System.Drawing.SystemColors.ControlText;
+            this.ClientSize = new System.Drawing.Size(1045, 690);
+            this.Controls.Add(this.btnWelcome_Exit);
+            this.Controls.Add(this.btnConfirm);
+            this.Controls.Add(this.btnAmend);
             this.Controls.Add(this.dataGridView1);
+            this.ForeColor = System.Drawing.SystemColors.Control;
             this.Name = "Confirmation";
-            this.Text = "Form2";
+            this.Text = "MEMBERSHIP SUMMARY";
             this.Load += new System.EventHandler(this.Confirmation_Load);
             ((System.ComponentModel.ISupportInitialize)(this.membersBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.fitFusionDBv2DataSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.fitFusionConnectionv2DataSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.membersBindingSource1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.fitFusionConnectionv2DataSet)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -276,5 +327,8 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn additionalPerksDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn paymentMethodDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn totalPaymentAmountDataGridViewTextBoxColumn;
+        private System.Windows.Forms.Button btnWelcome_Exit;
+        private System.Windows.Forms.Button btnConfirm;
+        private System.Windows.Forms.Button btnAmend;
     }
 }
