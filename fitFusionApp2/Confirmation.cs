@@ -82,7 +82,8 @@ namespace fitFusionApp2
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
 
-                    Confirmation_Load(sender, e);
+                    // Refresh the grid to show the new member
+                    LoadMembersFromContext();
 
                     // Navigate to welcome screen or close form
                     Welcome welcome = new Welcome();
@@ -121,11 +122,40 @@ namespace fitFusionApp2
         //*********************************************************************************************************
         private void Confirmation_Load(object sender, EventArgs e)
         {
-            // TODO: This line of code loads data into the 'fitFusionConnectionv2DataSet.Members' table. You can move, or remove it, as needed.
-            this.membersTableAdapter1.Fill(this.fitFusionConnectionv2DataSet.Members);
-            // TODO: This line of code loads data into the 'fitFusionDBv2DataSet.Members' table. You can move, or remove it, as needed.
-            //this.membersTableAdapter.Fill(this.fitFusionDBv2DataSet.Members);
+            // Load members from Entity Framework context instead of TableAdapters
+            LoadMembersFromContext();
+        }
 
+        private void LoadMembersFromContext()
+        {
+            try
+            {
+                // Load members from the database using Entity Framework
+                var members = context.Members.ToList();
+                
+                // Unbind from the old DataSet binding sources
+                dataGridView1.DataSource = null;
+                
+                // Bind directly to the Entity Framework data
+                dataGridView1.DataSource = members;
+                
+                // Optional: Customize column headers or visibility
+                if (dataGridView1.Columns.Count > 0)
+                {
+                    dataGridView1.Columns["memberIDDataGridViewTextBoxColumn"].HeaderText = "Member ID";
+                    dataGridView1.Columns["memberShipTypeDataGridViewTextBoxColumn"].HeaderText = "Membership Type";
+                    dataGridView1.Columns["totalPaymentAmountDataGridViewTextBoxColumn"].HeaderText = "Monthly Cost";
+                    dataGridView1.Columns["totalPaymentAmountDataGridViewTextBoxColumn"].DefaultCellStyle.Format = "C2"; // Currency format
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Error loading member data: {ex.Message}",
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         //*********************************************************************************************************
