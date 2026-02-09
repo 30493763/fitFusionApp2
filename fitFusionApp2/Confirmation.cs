@@ -130,8 +130,10 @@ namespace fitFusionApp2
         {
             try
             {
-                // Load members from the database using Entity Framework
-                var members = context.Members.ToList();
+                // Load members from the database using Entity Framework, ordered by most recent first
+                var members = context.Members
+                    .OrderByDescending(m => m.MemberID)
+                    .ToList();
                 
                 // Unbind from the old DataSet binding sources
                 dataGridView1.DataSource = null;

@@ -36,17 +36,18 @@
             // 
             // btnRegulation_Exit
             // 
-            this.btnRegulation_Exit.BackColor = System.Drawing.Color.MediumPurple;
+            this.btnRegulation_Exit.BackColor = System.Drawing.SystemColors.WindowText;
             this.btnRegulation_Exit.FlatAppearance.BorderColor = System.Drawing.Color.White;
-            this.btnRegulation_Exit.FlatAppearance.BorderSize = 5;
-            this.btnRegulation_Exit.Font = new System.Drawing.Font("Arial Rounded MT Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRegulation_Exit.FlatAppearance.BorderSize = 0;
+            this.btnRegulation_Exit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRegulation_Exit.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10F);
             this.btnRegulation_Exit.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnRegulation_Exit.Location = new System.Drawing.Point(720, 620);
+            this.btnRegulation_Exit.Location = new System.Drawing.Point(995, 10);
             this.btnRegulation_Exit.Margin = new System.Windows.Forms.Padding(4);
             this.btnRegulation_Exit.Name = "btnRegulation_Exit";
-            this.btnRegulation_Exit.Size = new System.Drawing.Size(267, 60);
+            this.btnRegulation_Exit.Size = new System.Drawing.Size(30, 30);
             this.btnRegulation_Exit.TabIndex = 5;
-            this.btnRegulation_Exit.Text = "EXIT";
+            this.btnRegulation_Exit.Text = "X";
             this.btnRegulation_Exit.UseVisualStyleBackColor = false;
             this.btnRegulation_Exit.Click += new System.EventHandler(this.btnRegulation_Exit_Click);
             // 

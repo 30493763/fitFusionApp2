@@ -78,16 +78,17 @@
             // 
             // btnWelcome_Exit
             // 
-            this.btnWelcome_Exit.BackColor = System.Drawing.Color.MediumPurple;
+            this.btnWelcome_Exit.BackColor = System.Drawing.SystemColors.WindowText;
             this.btnWelcome_Exit.FlatAppearance.BorderColor = System.Drawing.Color.White;
-            this.btnWelcome_Exit.FlatAppearance.BorderSize = 5;
-            this.btnWelcome_Exit.Font = new System.Drawing.Font("Arial Rounded MT Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnWelcome_Exit.Location = new System.Drawing.Point(720, 620);
+            this.btnWelcome_Exit.FlatAppearance.BorderSize = 0;
+            this.btnWelcome_Exit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnWelcome_Exit.Font = new System.Drawing.Font("Arial Rounded MT Bold", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnWelcome_Exit.Location = new System.Drawing.Point(995, 10);
             this.btnWelcome_Exit.Margin = new System.Windows.Forms.Padding(4);
             this.btnWelcome_Exit.Name = "btnWelcome_Exit";
-            this.btnWelcome_Exit.Size = new System.Drawing.Size(267, 60);
+            this.btnWelcome_Exit.Size = new System.Drawing.Size(30, 30);
             this.btnWelcome_Exit.TabIndex = 5;
-            this.btnWelcome_Exit.Text = "EXIT";
+            this.btnWelcome_Exit.Text = "X";
             this.btnWelcome_Exit.UseVisualStyleBackColor = false;
             this.btnWelcome_Exit.Click += new System.EventHandler(this.btnWelcome_Exit_Click);
             // 
@@ -98,7 +99,7 @@
             this.btnPersonalDetail_SignUp.FlatAppearance.BorderSize = 5;
             this.btnPersonalDetail_SignUp.Font = new System.Drawing.Font("Arial Rounded MT Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPersonalDetail_SignUp.ForeColor = System.Drawing.Color.Orange;
-            this.btnPersonalDetail_SignUp.Location = new System.Drawing.Point(387, 620);
+            this.btnPersonalDetail_SignUp.Location = new System.Drawing.Point(720, 620);
             this.btnPersonalDetail_SignUp.Margin = new System.Windows.Forms.Padding(4);
             this.btnPersonalDetail_SignUp.Name = "btnPersonalDetail_SignUp";
             this.btnPersonalDetail_SignUp.Size = new System.Drawing.Size(267, 60);

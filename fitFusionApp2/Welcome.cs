@@ -82,5 +82,17 @@ namespace fitFusionApp2
             context = new FitFusionContext();
 
         }
+
+        private void btnWelcome_Exit_Click_1(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void Welcome_Load_1(object sender, EventArgs e)
+        {
+            context = new FitFusionContext();
+            btnWelcome_Exit.FlatStyle = FlatStyle.Flat;
+            btnWelcome_Exit.FlatAppearance.BorderSize = 0;
+        }
     }
 }
