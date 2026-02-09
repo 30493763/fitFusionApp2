@@ -152,7 +152,9 @@
   <ItemGroup />
   <ItemGroup>
     <None Include="Images\fitFusionLogoBlackBkg.jpg" />
-    <Content Include="regulations.txt" />
+    <Content Include="regulations.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

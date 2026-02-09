@@ -26,26 +26,26 @@ namespace fitFusionApp2
             SetupButtonHover(btnRegulation_Close);
             SetupButtonHover(btnBackToTop);
 
-            //try
-            //{
-            //    string filePath = Path.Combine(Application.StartupPath, "regulations.txt");
-            //    if (File.Exists(filePath))
-            //    {
-            //        string fitFusionRegulations = File.ReadAllText(filePath);
-            //        string formattedRegulations = AddBulletPoints(fitFusionRegulations);
+            try
+            {
+                string filePath = Path.Combine(Application.StartupPath, "regulations.txt");
+                if (File.Exists(filePath))
+                {
+                    string fitFusionRegulations = File.ReadAllText(filePath);
+                    string formattedRegulations = AddBulletPoints(fitFusionRegulations);
 
-            //        txtRegulation_Scroll.Text = formattedRegulations;
-            //    }
-            //    else
-            //    {
-            //        MessageBox.Show("Regulations file not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //    }
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show($"Error reading regulations: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //    throw;
-            //}
+                    txtRegulation_Scroll.Text = formattedRegulations;
+                }
+                else
+                {
+                    MessageBox.Show("Regulations file not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error reading regulations: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                throw;
+            }
         }
 
         //*********************************************************************************************************
