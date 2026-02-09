@@ -255,6 +255,7 @@
             this.btnWelcome_Exit.FlatAppearance.BorderColor = System.Drawing.Color.White;
             this.btnWelcome_Exit.FlatAppearance.BorderSize = 5;
             this.btnWelcome_Exit.Font = new System.Drawing.Font("Arial Rounded MT Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnWelcome_Exit.ForeColor = System.Drawing.SystemColors.Control;
             this.btnWelcome_Exit.Location = new System.Drawing.Point(720, 620);
             this.btnWelcome_Exit.Margin = new System.Windows.Forms.Padding(4);
             this.btnWelcome_Exit.Name = "btnWelcome_Exit";
@@ -285,6 +286,7 @@
             this.btnAmend.FlatAppearance.BorderColor = System.Drawing.Color.White;
             this.btnAmend.FlatAppearance.BorderSize = 5;
             this.btnAmend.Font = new System.Drawing.Font("Arial Rounded MT Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAmend.ForeColor = System.Drawing.SystemColors.Control;
             this.btnAmend.Location = new System.Drawing.Point(53, 620);
             this.btnAmend.Margin = new System.Windows.Forms.Padding(4);
             this.btnAmend.Name = "btnAmend";
