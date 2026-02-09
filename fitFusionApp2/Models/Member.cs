@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace fitFusionApp2.Models
 {
+    // This class represents a member in the fitFusion application.
     public class Member
     {
         public int Id { get; set; }
