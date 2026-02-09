@@ -100,6 +100,9 @@
     <EmbeddedResource Include="PersonalDetails.resx">
       <DependentUpon>PersonalDetails.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Regulations.resx">
+      <DependentUpon>Regulations.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Welcome.resx">
       <DependentUpon>Welcome.cs</DependentUpon>
     </EmbeddedResource>

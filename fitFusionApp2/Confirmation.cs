@@ -86,9 +86,9 @@ namespace fitFusionApp2
                     LoadMembersFromContext();
 
                     // Navigate to welcome screen or close form
-                    Welcome welcome = new Welcome();
-                    welcome.Show();
-                    this.Close();
+                    //Welcome welcome = new Welcome();
+                    //welcome.Show();
+                    //this.Close();
                 }
                 catch (Exception ex)
                 {
@@ -221,6 +221,11 @@ namespace fitFusionApp2
             btnAmend.ForeColor = btnAmendOriginalForeColor;
         }
 
-
+        private void btnRegulation_Close_Click(object sender, EventArgs e)
+        {
+            Welcome welcome = new Welcome();
+            welcome.Show();
+            this.Close();
+        }
     }
 }

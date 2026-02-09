@@ -76,7 +76,7 @@
             this.btnRegulation_Close.Name = "btnRegulation_Close";
             this.btnRegulation_Close.Size = new System.Drawing.Size(267, 60);
             this.btnRegulation_Close.TabIndex = 3;
-            this.btnRegulation_Close.Text = "BACK";
+            this.btnRegulation_Close.Text = "BACK TO MAIN";
             this.btnRegulation_Close.UseVisualStyleBackColor = false;
             this.btnRegulation_Close.Click += new System.EventHandler(this.btnRegulation_Close_Click);
             // 
@@ -90,7 +90,7 @@
             this.txtRegulation_Scroll.Size = new System.Drawing.Size(934, 531);
             this.txtRegulation_Scroll.TabIndex = 7;
             // 
-            // frmRegulation
+            // Regulations
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -101,7 +101,7 @@
             this.Controls.Add(this.btnBackToTop);
             this.Controls.Add(this.btnRegulation_Close);
             this.Margin = new System.Windows.Forms.Padding(4);
-            this.Name = "frmRegulation";
+            this.Name = "Regulations";
             this.Text = "REGULATIONS";
             this.ResumeLayout(false);
             this.PerformLayout();
