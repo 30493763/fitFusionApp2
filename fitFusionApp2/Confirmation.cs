@@ -16,5 +16,14 @@ namespace fitFusionApp2
         {
             InitializeComponent();
         }
+
+        private void Confirmation_Load(object sender, EventArgs e)
+        {
+            // TODO: This line of code loads data into the 'fitFusionConnectionv2DataSet.Members' table. You can move, or remove it, as needed.
+            this.membersTableAdapter1.Fill(this.fitFusionConnectionv2DataSet.Members);
+            // TODO: This line of code loads data into the 'fitFusionDBv2DataSet.Members' table. You can move, or remove it, as needed.
+            this.membersTableAdapter.Fill(this.fitFusionDBv2DataSet.Members);
+
+        }
     }
 }
