@@ -294,6 +294,7 @@
             this.btnAmend.TabIndex = 9;
             this.btnAmend.Text = "AMEND";
             this.btnAmend.UseVisualStyleBackColor = false;
+            this.btnAmend.Click += new System.EventHandler(this.btnAmend_Click);
             // 
             // lblConfirmation_MonthlyCost_Amount
             // 

@@ -147,7 +147,7 @@ namespace fitFusionApp2
 
                 //MessageBox.Show("Member information captured successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 // If validation passes, proceed to confirmation form
-                Confirmation frmConfirmation = new Confirmation();
+                Confirmation frmConfirmation = new Confirmation(member);
                 frmConfirmation.Show();
                 this.Hide();
             }

@@ -23,12 +23,40 @@ namespace fitFusionApp2
         private Color btnAmendOriginalBackColor;
         private Color btnAmendOriginalForeColor;
 
-        public Confirmation(  )
+        private FitFusionContext context;
+        private Member member;
+
+        public Confirmation(Member partialMember)
         {
             InitializeComponent();
+            this.member = partialMember;
+            context = new FitFusionContext();
+
+            // Set fixed width for additional perks label
+            lblConfirmation_AdditionalPerks_Selected.Width = 200;
 
             // Store original colors and attach hover events
             SetupButtonHoverEvents();
+
+
+            // Populate member info
+            PopulateMemberInfo(member);
+        }
+
+        //*********************************************************************************************************
+        // helper methods
+        //*********************************************************************************************************
+
+        private void PopulateMemberInfo(Member member)
+        {
+            lblConfirmation_Title.Text = member.Title;
+            lblConfirmation_name.Text = member.Forename + " " + member.Surname;
+            lblConfirmation_Email.Text = member.Email;
+
+            lblConfirmation_MemberShipType_Selected.Text = member.MemberShipType;
+            lblConfirmation_MonthlyCost_Amount.Text = "£" + member.TotalPaymentAmount.ToString("F2");
+            lblConfirmation_AdditionalPerks_Selected.Text = member.AdditionalPerks;
+            //}
         }
 
         private void SetupButtonHoverEvents()
@@ -103,6 +131,14 @@ namespace fitFusionApp2
         private void btnWelcome_Exit_Click(object sender, EventArgs e)
         {
             Application.Exit();
+        }
+
+        private void btnAmend_Click(object sender, EventArgs e)
+        {
+            PersonalDetails frmPersonalDetails = new PersonalDetails();
+            frmPersonalDetails.Show();
+            frmPersonalDetails.PopulateFormWithMemberData(member);
+            this.Close();
         }
     }
 }
