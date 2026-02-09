@@ -11,10 +11,10 @@ using System.Windows.Forms;
 
 namespace fitFusionApp2
 {
-    public partial class Form1 : Form
+    public partial class Welcome : Form
     {
         private FitFusionContext context;
-        public Form1()
+        public Welcome()
         {
             InitializeComponent();
         }
@@ -34,18 +34,42 @@ namespace fitFusionApp2
             //context.Members.Add(mem);
             //context.Members.Add(mem1);
             //context.SaveChanges();
+
+
             Confirmation frmConfirmation = new Confirmation();
             frmConfirmation.Show();
             this.Hide();
         }
 
-        
 
-        private void Form1_Load(object sender, EventArgs e)
+
+        private void btnWelcome_Exit_Click(object sender, EventArgs e)
         {
-            context= new FitFusionContext();
-                
-            
+            Application.Exit();
+        }
+
+        private void btnWelcome_Regulation_Click(object sender, EventArgs e)
+        {
+            //frmRegulation regulation = new frmRegulation();
+            //regulation.ShowDialog();
+            //this.Hide();
+
+        }
+
+        private void btnWelcome_SignUp_Click(object sender, EventArgs e)
+        {
+            //frmSignUp signUp = new frmSignUp();
+            //signUp.ShowDialog();
+            //this.Hide();
+
+            Confirmation frmConfirmation = new Confirmation();
+            frmConfirmation.Show();
+            this.Hide();
+        }
+
+        private void Welcome_Load(object sender, EventArgs e)
+        {
+            context = new FitFusionContext();
 
         }
     }
