@@ -279,6 +279,7 @@
             this.btnConfirm.TabIndex = 10;
             this.btnConfirm.Text = "SIGN UP";
             this.btnConfirm.UseVisualStyleBackColor = false;
+            this.btnConfirm.Click += new System.EventHandler(this.btnConfirm_Click);
             // 
             // btnAmend
             // 

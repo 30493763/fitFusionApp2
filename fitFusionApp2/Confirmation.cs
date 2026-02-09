@@ -61,6 +61,45 @@ namespace fitFusionApp2
 
         }
 
+        private void btnConfirm_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+                "Is all the information correct?",
+                "Confirm Sign Up",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                try
+                {
+                    context.Members.Add(member);
+                    context.SaveChanges();
+
+                    MessageBox.Show(
+                        "Registration successful! Welcome to FitFusion!",
+                        "Success",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+
+                    Confirmation_Load(sender, e);
+
+                    // Navigate to welcome screen or close form
+                    Welcome welcome = new Welcome();
+                    welcome.Show();
+                    this.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(
+                        $"Error saving member information: {ex.Message}",
+                        "Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+        }
+
         //*********************************************************************************************************
         // helper methods
         //*********************************************************************************************************
@@ -85,7 +124,7 @@ namespace fitFusionApp2
             // TODO: This line of code loads data into the 'fitFusionConnectionv2DataSet.Members' table. You can move, or remove it, as needed.
             this.membersTableAdapter1.Fill(this.fitFusionConnectionv2DataSet.Members);
             // TODO: This line of code loads data into the 'fitFusionDBv2DataSet.Members' table. You can move, or remove it, as needed.
-            this.membersTableAdapter.Fill(this.fitFusionDBv2DataSet.Members);
+            //this.membersTableAdapter.Fill(this.fitFusionDBv2DataSet.Members);
 
         }
 
