@@ -36,9 +36,13 @@ namespace fitFusionApp2
             //context.SaveChanges();
 
 
-            Confirmation frmConfirmation = new Confirmation();
-            frmConfirmation.Show();
-            this.Hide();
+            //Confirmation frmConfirmation = new Confirmation();
+            //frmConfirmation.Show();
+            //this.Hide();
+
+            //PersonalDetails frmPersonalDetails = new PersonalDetails();
+            //frmPersonalDetails.Show();
+            //this.Hide();
         }
 
 
@@ -53,7 +57,9 @@ namespace fitFusionApp2
             //frmRegulation regulation = new frmRegulation();
             //regulation.ShowDialog();
             //this.Hide();
-
+            Regulations frmRegulations = new Regulations();
+            frmRegulations.Show();
+            this.Hide();
         }
 
         private void btnWelcome_SignUp_Click(object sender, EventArgs e)
@@ -62,8 +68,12 @@ namespace fitFusionApp2
             //signUp.ShowDialog();
             //this.Hide();
 
-            Confirmation frmConfirmation = new Confirmation();
-            frmConfirmation.Show();
+            //Confirmation frmConfirmation = new Confirmation();
+            //frmConfirmation.Show();
+            //this.Hide();
+
+            PersonalDetails frmPersonalDetails = new PersonalDetails();
+            frmPersonalDetails.Show();
             this.Hide();
         }
 
