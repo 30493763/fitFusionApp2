@@ -44,6 +44,24 @@ namespace fitFusionApp2
         }
 
         //*********************************************************************************************************
+        // CLICK EVENTS FOR BUTTONS
+        //*********************************************************************************************************
+
+        private void btnWelcome_Exit_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void btnAmend_Click(object sender, EventArgs e)
+        {
+            PersonalDetails frmPersonalDetails = new PersonalDetails();
+            frmPersonalDetails.Show();
+            frmPersonalDetails.PopulateFormWithMemberData(member);
+            this.Close();
+
+        }
+
+        //*********************************************************************************************************
         // helper methods
         //*********************************************************************************************************
 
@@ -59,6 +77,21 @@ namespace fitFusionApp2
             //}
         }
 
+        //*********************************************************************************************************
+        // event handler for form load - loads data into the datasets for the members tables (if needed for any reason)
+        //*********************************************************************************************************
+        private void Confirmation_Load(object sender, EventArgs e)
+        {
+            // TODO: This line of code loads data into the 'fitFusionConnectionv2DataSet.Members' table. You can move, or remove it, as needed.
+            this.membersTableAdapter1.Fill(this.fitFusionConnectionv2DataSet.Members);
+            // TODO: This line of code loads data into the 'fitFusionDBv2DataSet.Members' table. You can move, or remove it, as needed.
+            this.membersTableAdapter.Fill(this.fitFusionDBv2DataSet.Members);
+
+        }
+
+        //*********************************************************************************************************
+        // event handlers for button hover effects
+        //*********************************************************************************************************
         private void SetupButtonHoverEvents()
         {
             // Store original colors for btnWelcome_Exit
@@ -119,26 +152,6 @@ namespace fitFusionApp2
             btnAmend.ForeColor = btnAmendOriginalForeColor;
         }
 
-        private void Confirmation_Load(object sender, EventArgs e)
-        {
-            // TODO: This line of code loads data into the 'fitFusionConnectionv2DataSet.Members' table. You can move, or remove it, as needed.
-            this.membersTableAdapter1.Fill(this.fitFusionConnectionv2DataSet.Members);
-            // TODO: This line of code loads data into the 'fitFusionDBv2DataSet.Members' table. You can move, or remove it, as needed.
-            this.membersTableAdapter.Fill(this.fitFusionDBv2DataSet.Members);
 
-        }
-
-        private void btnWelcome_Exit_Click(object sender, EventArgs e)
-        {
-            Application.Exit();
-        }
-
-        private void btnAmend_Click(object sender, EventArgs e)
-        {
-            PersonalDetails frmPersonalDetails = new PersonalDetails();
-            frmPersonalDetails.Show();
-            frmPersonalDetails.PopulateFormWithMemberData(member);
-            this.Close();
-        }
     }
 }
