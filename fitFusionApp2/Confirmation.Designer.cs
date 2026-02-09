@@ -107,11 +107,11 @@
             this.paymentMethodDataGridViewTextBoxColumn,
             this.totalPaymentAmountDataGridViewTextBoxColumn});
             this.dataGridView1.DataSource = this.membersBindingSource1;
-            this.dataGridView1.Location = new System.Drawing.Point(2, 250);
+            this.dataGridView1.Location = new System.Drawing.Point(53, 250);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(1042, 347);
+            this.dataGridView1.Size = new System.Drawing.Size(934, 347);
             this.dataGridView1.TabIndex = 0;
             // 
             // memberIDDataGridViewTextBoxColumn
@@ -262,6 +262,7 @@
             this.btnWelcome_Exit.TabIndex = 11;
             this.btnWelcome_Exit.Text = "EXIT";
             this.btnWelcome_Exit.UseVisualStyleBackColor = false;
+            this.btnWelcome_Exit.Click += new System.EventHandler(this.btnWelcome_Exit_Click);
             // 
             // btnConfirm
             // 
@@ -308,6 +309,7 @@
             // 
             this.lblConfirmation_AdditionalPerks_Selected.AutoSize = true;
             this.lblConfirmation_AdditionalPerks_Selected.Font = new System.Drawing.Font("Arial", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_AdditionalPerks_Selected.ForeColor = System.Drawing.SystemColors.Control;
             this.lblConfirmation_AdditionalPerks_Selected.Location = new System.Drawing.Point(687, 138);
             this.lblConfirmation_AdditionalPerks_Selected.MaximumSize = new System.Drawing.Size(200, 80);
             this.lblConfirmation_AdditionalPerks_Selected.Name = "lblConfirmation_AdditionalPerks_Selected";
@@ -319,6 +321,7 @@
             // 
             this.lblConfirmation_Email.AutoSize = true;
             this.lblConfirmation_Email.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_Email.ForeColor = System.Drawing.SystemColors.Control;
             this.lblConfirmation_Email.Location = new System.Drawing.Point(81, 178);
             this.lblConfirmation_Email.Name = "lblConfirmation_Email";
             this.lblConfirmation_Email.Size = new System.Drawing.Size(56, 23);
@@ -329,6 +332,7 @@
             // 
             this.lblConfirmation_name.AutoSize = true;
             this.lblConfirmation_name.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_name.ForeColor = System.Drawing.SystemColors.Control;
             this.lblConfirmation_name.Location = new System.Drawing.Point(128, 138);
             this.lblConfirmation_name.Name = "lblConfirmation_name";
             this.lblConfirmation_name.Size = new System.Drawing.Size(58, 23);
@@ -339,6 +343,7 @@
             // 
             this.lblConfirmation_Title.AutoSize = true;
             this.lblConfirmation_Title.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_Title.ForeColor = System.Drawing.SystemColors.Control;
             this.lblConfirmation_Title.Location = new System.Drawing.Point(81, 138);
             this.lblConfirmation_Title.Name = "lblConfirmation_Title";
             this.lblConfirmation_Title.Size = new System.Drawing.Size(41, 23);
@@ -349,6 +354,7 @@
             // 
             this.lblConfirmation_MemberShipType_Selected.AutoSize = true;
             this.lblConfirmation_MemberShipType_Selected.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_MemberShipType_Selected.ForeColor = System.Drawing.SystemColors.Control;
             this.lblConfirmation_MemberShipType_Selected.Location = new System.Drawing.Point(383, 138);
             this.lblConfirmation_MemberShipType_Selected.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblConfirmation_MemberShipType_Selected.Name = "lblConfirmation_MemberShipType_Selected";
@@ -360,6 +366,7 @@
             // 
             this.lblConfirmation_MonthlyCost.AutoSize = true;
             this.lblConfirmation_MonthlyCost.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_MonthlyCost.ForeColor = System.Drawing.SystemColors.Control;
             this.lblConfirmation_MonthlyCost.Location = new System.Drawing.Point(383, 178);
             this.lblConfirmation_MonthlyCost.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblConfirmation_MonthlyCost.Name = "lblConfirmation_MonthlyCost";
@@ -371,6 +378,7 @@
             // 
             this.lblConfirmation_MemberShipType.AutoSize = true;
             this.lblConfirmation_MemberShipType.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_MemberShipType.ForeColor = System.Drawing.SystemColors.Control;
             this.lblConfirmation_MemberShipType.Location = new System.Drawing.Point(383, 96);
             this.lblConfirmation_MemberShipType.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblConfirmation_MemberShipType.Name = "lblConfirmation_MemberShipType";
@@ -382,6 +390,7 @@
             // 
             this.lblConfirmation_AdditionalPerks.AutoSize = true;
             this.lblConfirmation_AdditionalPerks.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_AdditionalPerks.ForeColor = System.Drawing.SystemColors.Control;
             this.lblConfirmation_AdditionalPerks.Location = new System.Drawing.Point(687, 96);
             this.lblConfirmation_AdditionalPerks.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblConfirmation_AdditionalPerks.Name = "lblConfirmation_AdditionalPerks";
@@ -393,6 +402,7 @@
             // 
             this.lblConfirmationPersonalInformation.AutoSize = true;
             this.lblConfirmationPersonalInformation.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmationPersonalInformation.ForeColor = System.Drawing.SystemColors.Control;
             this.lblConfirmationPersonalInformation.Location = new System.Drawing.Point(80, 96);
             this.lblConfirmationPersonalInformation.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblConfirmationPersonalInformation.Name = "lblConfirmationPersonalInformation";
@@ -433,7 +443,7 @@
             this.Controls.Add(this.btnConfirm);
             this.Controls.Add(this.btnAmend);
             this.Controls.Add(this.dataGridView1);
-            this.ForeColor = System.Drawing.SystemColors.Control;
+            this.ForeColor = System.Drawing.SystemColors.ControlText;
             this.Name = "Confirmation";
             this.Text = "MEMBERSHIP SUMMARY";
             this.Load += new System.EventHandler(this.Confirmation_Load);

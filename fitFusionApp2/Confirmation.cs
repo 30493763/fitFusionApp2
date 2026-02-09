@@ -28,5 +28,10 @@ namespace fitFusionApp2
             this.membersTableAdapter.Fill(this.fitFusionDBv2DataSet.Members);
 
         }
+
+        private void btnWelcome_Exit_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }
