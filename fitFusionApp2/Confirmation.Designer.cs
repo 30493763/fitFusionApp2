@@ -54,6 +54,17 @@
             this.btnWelcome_Exit = new System.Windows.Forms.Button();
             this.btnConfirm = new System.Windows.Forms.Button();
             this.btnAmend = new System.Windows.Forms.Button();
+            this.lblConfirmation_MonthlyCost_Amount = new System.Windows.Forms.Label();
+            this.lblConfirmation_AdditionalPerks_Selected = new System.Windows.Forms.Label();
+            this.lblConfirmation_Email = new System.Windows.Forms.Label();
+            this.lblConfirmation_name = new System.Windows.Forms.Label();
+            this.lblConfirmation_Title = new System.Windows.Forms.Label();
+            this.lblConfirmation_MemberShipType_Selected = new System.Windows.Forms.Label();
+            this.lblConfirmation_MonthlyCost = new System.Windows.Forms.Label();
+            this.lblConfirmation_MemberShipType = new System.Windows.Forms.Label();
+            this.lblConfirmation_AdditionalPerks = new System.Windows.Forms.Label();
+            this.lblConfirmationPersonalInformation = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.membersBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fitFusionDBv2DataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -96,11 +107,11 @@
             this.paymentMethodDataGridViewTextBoxColumn,
             this.totalPaymentAmountDataGridViewTextBoxColumn});
             this.dataGridView1.DataSource = this.membersBindingSource1;
-            this.dataGridView1.Location = new System.Drawing.Point(2, 321);
+            this.dataGridView1.Location = new System.Drawing.Point(2, 250);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(1042, 220);
+            this.dataGridView1.Size = new System.Drawing.Size(1042, 347);
             this.dataGridView1.TabIndex = 0;
             // 
             // memberIDDataGridViewTextBoxColumn
@@ -281,12 +292,143 @@
             this.btnAmend.Text = "AMEND";
             this.btnAmend.UseVisualStyleBackColor = false;
             // 
+            // lblConfirmation_MonthlyCost_Amount
+            // 
+            this.lblConfirmation_MonthlyCost_Amount.AutoSize = true;
+            this.lblConfirmation_MonthlyCost_Amount.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_MonthlyCost_Amount.ForeColor = System.Drawing.Color.Orange;
+            this.lblConfirmation_MonthlyCost_Amount.Location = new System.Drawing.Point(527, 178);
+            this.lblConfirmation_MonthlyCost_Amount.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblConfirmation_MonthlyCost_Amount.Name = "lblConfirmation_MonthlyCost_Amount";
+            this.lblConfirmation_MonthlyCost_Amount.Size = new System.Drawing.Size(62, 23);
+            this.lblConfirmation_MonthlyCost_Amount.TabIndex = 31;
+            this.lblConfirmation_MonthlyCost_Amount.Text = "£Cost";
+            // 
+            // lblConfirmation_AdditionalPerks_Selected
+            // 
+            this.lblConfirmation_AdditionalPerks_Selected.AutoSize = true;
+            this.lblConfirmation_AdditionalPerks_Selected.Font = new System.Drawing.Font("Arial", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_AdditionalPerks_Selected.Location = new System.Drawing.Point(687, 138);
+            this.lblConfirmation_AdditionalPerks_Selected.MaximumSize = new System.Drawing.Size(200, 80);
+            this.lblConfirmation_AdditionalPerks_Selected.Name = "lblConfirmation_AdditionalPerks_Selected";
+            this.lblConfirmation_AdditionalPerks_Selected.Size = new System.Drawing.Size(49, 19);
+            this.lblConfirmation_AdditionalPerks_Selected.TabIndex = 30;
+            this.lblConfirmation_AdditionalPerks_Selected.Text = "perks";
+            // 
+            // lblConfirmation_Email
+            // 
+            this.lblConfirmation_Email.AutoSize = true;
+            this.lblConfirmation_Email.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_Email.Location = new System.Drawing.Point(81, 178);
+            this.lblConfirmation_Email.Name = "lblConfirmation_Email";
+            this.lblConfirmation_Email.Size = new System.Drawing.Size(56, 23);
+            this.lblConfirmation_Email.TabIndex = 29;
+            this.lblConfirmation_Email.Text = "email";
+            // 
+            // lblConfirmation_name
+            // 
+            this.lblConfirmation_name.AutoSize = true;
+            this.lblConfirmation_name.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_name.Location = new System.Drawing.Point(128, 138);
+            this.lblConfirmation_name.Name = "lblConfirmation_name";
+            this.lblConfirmation_name.Size = new System.Drawing.Size(58, 23);
+            this.lblConfirmation_name.TabIndex = 28;
+            this.lblConfirmation_name.Text = "name";
+            // 
+            // lblConfirmation_Title
+            // 
+            this.lblConfirmation_Title.AutoSize = true;
+            this.lblConfirmation_Title.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_Title.Location = new System.Drawing.Point(81, 138);
+            this.lblConfirmation_Title.Name = "lblConfirmation_Title";
+            this.lblConfirmation_Title.Size = new System.Drawing.Size(41, 23);
+            this.lblConfirmation_Title.TabIndex = 27;
+            this.lblConfirmation_Title.Text = "title";
+            // 
+            // lblConfirmation_MemberShipType_Selected
+            // 
+            this.lblConfirmation_MemberShipType_Selected.AutoSize = true;
+            this.lblConfirmation_MemberShipType_Selected.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_MemberShipType_Selected.Location = new System.Drawing.Point(383, 138);
+            this.lblConfirmation_MemberShipType_Selected.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblConfirmation_MemberShipType_Selected.Name = "lblConfirmation_MemberShipType_Selected";
+            this.lblConfirmation_MemberShipType_Selected.Size = new System.Drawing.Size(77, 23);
+            this.lblConfirmation_MemberShipType_Selected.TabIndex = 26;
+            this.lblConfirmation_MemberShipType_Selected.Text = "Student";
+            // 
+            // lblConfirmation_MonthlyCost
+            // 
+            this.lblConfirmation_MonthlyCost.AutoSize = true;
+            this.lblConfirmation_MonthlyCost.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_MonthlyCost.Location = new System.Drawing.Point(383, 178);
+            this.lblConfirmation_MonthlyCost.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblConfirmation_MonthlyCost.Name = "lblConfirmation_MonthlyCost";
+            this.lblConfirmation_MonthlyCost.Size = new System.Drawing.Size(136, 23);
+            this.lblConfirmation_MonthlyCost.TabIndex = 25;
+            this.lblConfirmation_MonthlyCost.Text = "Monthly Cost";
+            // 
+            // lblConfirmation_MemberShipType
+            // 
+            this.lblConfirmation_MemberShipType.AutoSize = true;
+            this.lblConfirmation_MemberShipType.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_MemberShipType.Location = new System.Drawing.Point(383, 96);
+            this.lblConfirmation_MemberShipType.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblConfirmation_MemberShipType.Name = "lblConfirmation_MemberShipType";
+            this.lblConfirmation_MemberShipType.Size = new System.Drawing.Size(186, 23);
+            this.lblConfirmation_MemberShipType.TabIndex = 24;
+            this.lblConfirmation_MemberShipType.Text = "Membership Type";
+            // 
+            // lblConfirmation_AdditionalPerks
+            // 
+            this.lblConfirmation_AdditionalPerks.AutoSize = true;
+            this.lblConfirmation_AdditionalPerks.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmation_AdditionalPerks.Location = new System.Drawing.Point(687, 96);
+            this.lblConfirmation_AdditionalPerks.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblConfirmation_AdditionalPerks.Name = "lblConfirmation_AdditionalPerks";
+            this.lblConfirmation_AdditionalPerks.Size = new System.Drawing.Size(169, 23);
+            this.lblConfirmation_AdditionalPerks.TabIndex = 23;
+            this.lblConfirmation_AdditionalPerks.Text = "Additional Perks";
+            // 
+            // lblConfirmationPersonalInformation
+            // 
+            this.lblConfirmationPersonalInformation.AutoSize = true;
+            this.lblConfirmationPersonalInformation.Font = new System.Drawing.Font("Arial Rounded MT Bold", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblConfirmationPersonalInformation.Location = new System.Drawing.Point(80, 96);
+            this.lblConfirmationPersonalInformation.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblConfirmationPersonalInformation.Name = "lblConfirmationPersonalInformation";
+            this.lblConfirmationPersonalInformation.Size = new System.Drawing.Size(213, 23);
+            this.lblConfirmationPersonalInformation.TabIndex = 22;
+            this.lblConfirmationPersonalInformation.Text = "Personal Information";
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Arial Rounded MT Bold", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.Orange;
+            this.label1.Location = new System.Drawing.Point(382, 44);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(305, 28);
+            this.label1.TabIndex = 21;
+            this.label1.Text = "MEMBERSHIP SUMMARY";
+            // 
             // Confirmation
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlText;
             this.ClientSize = new System.Drawing.Size(1045, 690);
+            this.Controls.Add(this.lblConfirmation_MonthlyCost_Amount);
+            this.Controls.Add(this.lblConfirmation_AdditionalPerks_Selected);
+            this.Controls.Add(this.lblConfirmation_Email);
+            this.Controls.Add(this.lblConfirmation_name);
+            this.Controls.Add(this.lblConfirmation_Title);
+            this.Controls.Add(this.lblConfirmation_MemberShipType_Selected);
+            this.Controls.Add(this.lblConfirmation_MonthlyCost);
+            this.Controls.Add(this.lblConfirmation_MemberShipType);
+            this.Controls.Add(this.lblConfirmation_AdditionalPerks);
+            this.Controls.Add(this.lblConfirmationPersonalInformation);
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.btnWelcome_Exit);
             this.Controls.Add(this.btnConfirm);
             this.Controls.Add(this.btnAmend);
@@ -301,6 +443,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.membersBindingSource1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.fitFusionConnectionv2DataSet)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -330,5 +473,16 @@
         private System.Windows.Forms.Button btnWelcome_Exit;
         private System.Windows.Forms.Button btnConfirm;
         private System.Windows.Forms.Button btnAmend;
+        private System.Windows.Forms.Label lblConfirmation_MonthlyCost_Amount;
+        private System.Windows.Forms.Label lblConfirmation_AdditionalPerks_Selected;
+        private System.Windows.Forms.Label lblConfirmation_Email;
+        private System.Windows.Forms.Label lblConfirmation_name;
+        private System.Windows.Forms.Label lblConfirmation_Title;
+        private System.Windows.Forms.Label lblConfirmation_MemberShipType_Selected;
+        private System.Windows.Forms.Label lblConfirmation_MonthlyCost;
+        private System.Windows.Forms.Label lblConfirmation_MemberShipType;
+        private System.Windows.Forms.Label lblConfirmation_AdditionalPerks;
+        private System.Windows.Forms.Label lblConfirmationPersonalInformation;
+        private System.Windows.Forms.Label label1;
     }
 }
