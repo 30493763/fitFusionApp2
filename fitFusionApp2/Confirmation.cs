@@ -15,9 +15,80 @@ namespace fitFusionApp2
 {
     public partial class Confirmation : Form
     {
+        // Store original button colors
+        private Color btnExitOriginalBackColor;
+        private Color btnExitOriginalForeColor;
+        private Color btnConfirmOriginalBackColor;
+        private Color btnConfirmOriginalForeColor;
+        private Color btnAmendOriginalBackColor;
+        private Color btnAmendOriginalForeColor;
+
         public Confirmation(  )
         {
             InitializeComponent();
+
+            // Store original colors and attach hover events
+            SetupButtonHoverEvents();
+        }
+
+        private void SetupButtonHoverEvents()
+        {
+            // Store original colors for btnWelcome_Exit
+            btnExitOriginalBackColor = btnWelcome_Exit.BackColor;
+            btnExitOriginalForeColor = btnWelcome_Exit.ForeColor;
+            btnWelcome_Exit.MouseEnter += BtnWelcome_Exit_MouseEnter;
+            btnWelcome_Exit.MouseLeave += BtnWelcome_Exit_MouseLeave;
+
+            // Store original colors for btnConfirm
+            btnConfirmOriginalBackColor = btnConfirm.BackColor;
+            btnConfirmOriginalForeColor = btnConfirm.ForeColor;
+            btnConfirm.MouseEnter += BtnConfirm_MouseEnter;
+            btnConfirm.MouseLeave += BtnConfirm_MouseLeave;
+
+            // Store original colors for btnAmend
+            btnAmendOriginalBackColor = btnAmend.BackColor;
+            btnAmendOriginalForeColor = btnAmend.ForeColor;
+            btnAmend.MouseEnter += BtnAmend_MouseEnter;
+            btnAmend.MouseLeave += BtnAmend_MouseLeave;
+        }
+
+        // btnWelcome_Exit hover events
+        private void BtnWelcome_Exit_MouseEnter(object sender, EventArgs e)
+        {
+            btnWelcome_Exit.BackColor = btnExitOriginalForeColor;
+            btnWelcome_Exit.ForeColor = btnExitOriginalBackColor;
+        }
+
+        private void BtnWelcome_Exit_MouseLeave(object sender, EventArgs e)
+        {
+            btnWelcome_Exit.BackColor = btnExitOriginalBackColor;
+            btnWelcome_Exit.ForeColor = btnExitOriginalForeColor;
+        }
+
+        // btnConfirm hover events
+        private void BtnConfirm_MouseEnter(object sender, EventArgs e)
+        {
+            btnConfirm.BackColor = btnConfirmOriginalForeColor;
+            btnConfirm.ForeColor = btnConfirmOriginalBackColor;
+        }
+
+        private void BtnConfirm_MouseLeave(object sender, EventArgs e)
+        {
+            btnConfirm.BackColor = btnConfirmOriginalBackColor;
+            btnConfirm.ForeColor = btnConfirmOriginalForeColor;
+        }
+
+        // btnAmend hover events
+        private void BtnAmend_MouseEnter(object sender, EventArgs e)
+        {
+            btnAmend.BackColor = btnAmendOriginalForeColor;
+            btnAmend.ForeColor = btnAmendOriginalBackColor;
+        }
+
+        private void BtnAmend_MouseLeave(object sender, EventArgs e)
+        {
+            btnAmend.BackColor = btnAmendOriginalBackColor;
+            btnAmend.ForeColor = btnAmendOriginalForeColor;
         }
 
         private void Confirmation_Load(object sender, EventArgs e)
