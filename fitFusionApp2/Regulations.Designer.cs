@@ -56,10 +56,10 @@
             this.btnBackToTop.BackColor = System.Drawing.Color.MediumPurple;
             this.btnBackToTop.Font = new System.Drawing.Font("Arial Rounded MT Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBackToTop.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnBackToTop.Location = new System.Drawing.Point(53, 25);
+            this.btnBackToTop.Location = new System.Drawing.Point(720, 620);
             this.btnBackToTop.Margin = new System.Windows.Forms.Padding(4);
             this.btnBackToTop.Name = "btnBackToTop";
-            this.btnBackToTop.Size = new System.Drawing.Size(934, 50);
+            this.btnBackToTop.Size = new System.Drawing.Size(267, 57);
             this.btnBackToTop.TabIndex = 4;
             this.btnBackToTop.Text = "BACK TO TOP";
             this.btnBackToTop.UseVisualStyleBackColor = false;
@@ -84,11 +84,11 @@
             // txtRegulation_Scroll
             // 
             this.txtRegulation_Scroll.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtRegulation_Scroll.Location = new System.Drawing.Point(53, 82);
+            this.txtRegulation_Scroll.Location = new System.Drawing.Point(53, 23);
             this.txtRegulation_Scroll.Multiline = true;
             this.txtRegulation_Scroll.Name = "txtRegulation_Scroll";
             this.txtRegulation_Scroll.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtRegulation_Scroll.Size = new System.Drawing.Size(934, 531);
+            this.txtRegulation_Scroll.Size = new System.Drawing.Size(934, 590);
             this.txtRegulation_Scroll.TabIndex = 7;
             // 
             // Regulations
