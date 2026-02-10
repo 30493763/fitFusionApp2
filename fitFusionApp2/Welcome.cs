@@ -23,13 +23,8 @@ namespace fitFusionApp2
 {
     public partial class Welcome : Form
     {
-        // Store original button colors
-        private Color btnExitOriginalBackColor;
-        private Color btnExitOriginalForeColor;
-        private Color btnRegulationOriginalBackColor;
-        private Color btnRegulationOriginalForeColor;
-        private Color btnSignUpOriginalBackColor;
-        private Color btnSignUpOriginalForeColor;
+        // Dictionary to store original button colors
+        private Dictionary<Button, ColorPair> originalButtonColors = new Dictionary<Button, ColorPair>();
 
         private FitFusionContext context;
         public Welcome()
@@ -78,62 +73,52 @@ namespace fitFusionApp2
         //*********************************************************************************************************
         private void SetupButtonHoverEvents()
         {
-            // Store original colors for btnWelcome_Exit
-            btnExitOriginalBackColor = btnWelcome_Exit.BackColor;
-            btnExitOriginalForeColor = btnWelcome_Exit.ForeColor;
-            btnWelcome_Exit.MouseEnter += BtnWelcome_Exit_MouseEnter;
-            btnWelcome_Exit.MouseLeave += BtnWelcome_Exit_MouseLeave;
-
-            // Store original colors for btnWelcome_Regulation
-            btnRegulationOriginalBackColor = btnWelcome_Regulation.BackColor;
-            btnRegulationOriginalForeColor = btnWelcome_Regulation.ForeColor;
-            btnWelcome_Regulation.MouseEnter += BtnWelcome_Regulation_MouseEnter;
-            btnWelcome_Regulation.MouseLeave += BtnWelcome_Regulation_MouseLeave;
-
-            // Store original colors for btnWelcome_SignUp
-            btnSignUpOriginalBackColor = btnWelcome_SignUp.BackColor;
-            btnSignUpOriginalForeColor = btnWelcome_SignUp.ForeColor;
-            btnWelcome_SignUp.MouseEnter += BtnWelcome_SignUp_MouseEnter;
-            btnWelcome_SignUp.MouseLeave += BtnWelcome_SignUp_MouseLeave;
+            SetupButtonHover(btnWelcome_Exit);
+            SetupButtonHover(btnWelcome_Regulation);
+            SetupButtonHover(btnWelcome_SignUp);
         }
 
-        // btnWelcome_Exit hover events
-        private void BtnWelcome_Exit_MouseEnter(object sender, EventArgs e)
+        // Setup hover events and store original colors
+        private void SetupButtonHover(Button btn)
         {
-            btnWelcome_Exit.BackColor = btnExitOriginalForeColor;
-            btnWelcome_Exit.ForeColor = btnExitOriginalBackColor;
+            originalButtonColors[btn] = new ColorPair
+            {
+                BackColor = btn.BackColor,
+                ForeColor = btn.ForeColor
+            };
+
+            btn.MouseEnter += Button_MouseEnter;
+            btn.MouseLeave += Button_MouseLeave;
         }
 
-        private void BtnWelcome_Exit_MouseLeave(object sender, EventArgs e)
+        // Mouse hover event handlers
+        private void Button_MouseEnter(object sender, EventArgs e)
         {
-            btnWelcome_Exit.BackColor = btnExitOriginalBackColor;
-            btnWelcome_Exit.ForeColor = btnExitOriginalForeColor;
+            Button btn = sender as Button;
+            if (btn != null && originalButtonColors.ContainsKey(btn))
+            {
+                // Invert colors
+                btn.BackColor = originalButtonColors[btn].ForeColor;
+                btn.ForeColor = originalButtonColors[btn].BackColor;
+            }
         }
 
-        // btnWelcome_Regulation hover events
-        private void BtnWelcome_Regulation_MouseEnter(object sender, EventArgs e)
+        private void Button_MouseLeave(object sender, EventArgs e)
         {
-            btnWelcome_Regulation.BackColor = btnRegulationOriginalForeColor;
-            btnWelcome_Regulation.ForeColor = btnRegulationOriginalBackColor;
+            Button btn = sender as Button;
+            if (btn != null && originalButtonColors.ContainsKey(btn))
+            {
+                // Restore original colors
+                btn.BackColor = originalButtonColors[btn].BackColor;
+                btn.ForeColor = originalButtonColors[btn].ForeColor;
+            }
         }
 
-        private void BtnWelcome_Regulation_MouseLeave(object sender, EventArgs e)
+        // Helper class to store color pairs
+        private class ColorPair
         {
-            btnWelcome_Regulation.BackColor = btnRegulationOriginalBackColor;
-            btnWelcome_Regulation.ForeColor = btnRegulationOriginalForeColor;
-        }
-
-        // btnWelcome_SignUp hover events
-        private void BtnWelcome_SignUp_MouseEnter(object sender, EventArgs e)
-        {
-            btnWelcome_SignUp.BackColor = btnSignUpOriginalForeColor;
-            btnWelcome_SignUp.ForeColor = btnSignUpOriginalBackColor;
-        }
-
-        private void BtnWelcome_SignUp_MouseLeave(object sender, EventArgs e)
-        {
-            btnWelcome_SignUp.BackColor = btnSignUpOriginalBackColor;
-            btnWelcome_SignUp.ForeColor = btnSignUpOriginalForeColor;
+            public Color BackColor { get; set; }
+            public Color ForeColor { get; set; }
         }
 
         //private void Welcome_Load_1(object sender, EventArgs e)
