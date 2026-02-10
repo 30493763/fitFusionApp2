@@ -9,6 +9,16 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+
+// aurthor: ching ho, li
+// email: 30493763@cityofglacol.ac.uk
+// date of last update: 10 Feb 2026
+// time of last update: 18:58 pm
+// version: 1.0.0
+// description: Fit Fusion is a gym management system that allows users to sign up for gym memberships, view regulations, and manage their personal details. The Welcome form serves as the entry point for users, providing options to navigate to different sections of the application, such as signing up for a membership or viewing gym regulations. The form also includes an exit button to close the application. The code handles button click events to facilitate navigation and interaction within the application.
+// git hub link: https://github.com/30493763/fitFusionApp2.git
+
+
 namespace fitFusionApp2
 {
     public partial class Welcome : Form
