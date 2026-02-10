@@ -270,21 +270,19 @@
             // 
             this.txtForename.Location = new System.Drawing.Point(333, 74);
             this.txtForename.Margin = new System.Windows.Forms.Padding(4);
-            this.txtForename.MaxLength = 1000;
+            this.txtForename.MaxLength = 100;
             this.txtForename.Name = "txtForename";
             this.txtForename.Size = new System.Drawing.Size(265, 22);
             this.txtForename.TabIndex = 19;
-            this.txtForename.Text = "dfgsdf";
             // 
             // txtSurName
             // 
             this.txtSurName.Location = new System.Drawing.Point(333, 123);
             this.txtSurName.Margin = new System.Windows.Forms.Padding(4);
-            this.txtSurName.MaxLength = 1000;
+            this.txtSurName.MaxLength = 100;
             this.txtSurName.Name = "txtSurName";
             this.txtSurName.Size = new System.Drawing.Size(265, 22);
             this.txtSurName.TabIndex = 20;
-            this.txtSurName.Text = "asfdsad";
             // 
             // txtAge
             // 
@@ -294,7 +292,6 @@
             this.txtAge.Name = "txtAge";
             this.txtAge.Size = new System.Drawing.Size(65, 22);
             this.txtAge.TabIndex = 21;
-            this.txtAge.Text = "19";
             // 
             // txtHouseNumber
             // 
@@ -304,27 +301,24 @@
             this.txtHouseNumber.Name = "txtHouseNumber";
             this.txtHouseNumber.Size = new System.Drawing.Size(132, 22);
             this.txtHouseNumber.TabIndex = 22;
-            this.txtHouseNumber.Text = "ass";
             // 
             // txtStreet
             // 
             this.txtStreet.Location = new System.Drawing.Point(333, 271);
             this.txtStreet.Margin = new System.Windows.Forms.Padding(4);
-            this.txtStreet.MaxLength = 1000;
+            this.txtStreet.MaxLength = 100;
             this.txtStreet.Name = "txtStreet";
             this.txtStreet.Size = new System.Drawing.Size(265, 22);
             this.txtStreet.TabIndex = 23;
-            this.txtStreet.Text = "asfsad";
             // 
             // txtTownCity
             // 
             this.txtTownCity.Location = new System.Drawing.Point(333, 321);
             this.txtTownCity.Margin = new System.Windows.Forms.Padding(4);
-            this.txtTownCity.MaxLength = 1000;
+            this.txtTownCity.MaxLength = 100;
             this.txtTownCity.Name = "txtTownCity";
             this.txtTownCity.Size = new System.Drawing.Size(265, 22);
             this.txtTownCity.TabIndex = 24;
-            this.txtTownCity.Text = "asfd";
             // 
             // txtPostCode
             // 
@@ -334,7 +328,6 @@
             this.txtPostCode.Name = "txtPostCode";
             this.txtPostCode.Size = new System.Drawing.Size(65, 22);
             this.txtPostCode.TabIndex = 25;
-            this.txtPostCode.Text = "g20 0bf";
             // 
             // txtTelephone
             // 
@@ -344,7 +337,6 @@
             this.txtTelephone.Name = "txtTelephone";
             this.txtTelephone.Size = new System.Drawing.Size(132, 22);
             this.txtTelephone.TabIndex = 27;
-            this.txtTelephone.Text = "0123456789";
             // 
             // txtEmail
             // 
@@ -354,7 +346,6 @@
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(132, 22);
             this.txtEmail.TabIndex = 28;
-            this.txtEmail.Text = "abc@def.com";
             // 
             // grpMemberShipType
             // 
@@ -601,9 +592,8 @@
             this.lblMonthlyCost_Result.Location = new System.Drawing.Point(870, 507);
             this.lblMonthlyCost_Result.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblMonthlyCost_Result.Name = "lblMonthlyCost_Result";
-            this.lblMonthlyCost_Result.Size = new System.Drawing.Size(58, 23);
+            this.lblMonthlyCost_Result.Size = new System.Drawing.Size(0, 23);
             this.lblMonthlyCost_Result.TabIndex = 41;
-            this.lblMonthlyCost_Result.Text = "$100";
             // 
             // PersonalDetails
             // 
