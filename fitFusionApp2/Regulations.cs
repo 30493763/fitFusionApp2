@@ -14,6 +14,13 @@ namespace fitFusionApp2
     public partial class Regulations : Form
     {
 
+        // Helper class to store color pairs
+        private class ColorPair
+        {
+            public Color BackColor { get; set; }
+            public Color ForeColor { get; set; }
+        }
+
         // Dictionary to store original button colors
         private Dictionary<Button, ColorPair> originalButtonColors = new Dictionary<Button, ColorPair>();
 
@@ -21,10 +28,11 @@ namespace fitFusionApp2
         {
             InitializeComponent();
 
+            // Setup hover events for buttons
+
+            SetupButtonHoverEvents();
             // Wire up hover events for buttons
-            SetupButtonHover(btnRegulation_Exit);
-            SetupButtonHover(btnRegulation_Close);
-            SetupButtonHover(btnBackToTop);
+
 
             try
             {
@@ -112,6 +120,14 @@ namespace fitFusionApp2
         //*********************************************************************************************************
 
         // Setup hover events and store original colors
+
+        private void SetupButtonHoverEvents()
+        {
+            SetupButtonHover(btnRegulation_Exit);
+            SetupButtonHover(btnRegulation_Close);
+            SetupButtonHover(btnBackToTop);
+        }
+
         private void SetupButtonHover(Button btn)
         {
             originalButtonColors[btn] = new ColorPair
@@ -133,7 +149,7 @@ namespace fitFusionApp2
                 // Invert colors
                 btn.BackColor = originalButtonColors[btn].ForeColor;
                 btn.ForeColor = originalButtonColors[btn].BackColor;
-                btn.Cursor = Cursors.Hand;
+                //btn.Cursor = Cursors.Hand;
             }
         }
 
@@ -145,16 +161,10 @@ namespace fitFusionApp2
                 // Restore original colors
                 btn.BackColor = originalButtonColors[btn].BackColor;
                 btn.ForeColor = originalButtonColors[btn].ForeColor;
-                btn.Cursor = Cursors.Default;
+                //btn.Cursor = Cursors.Default;
             }
         }
 
-        // Helper class to store color pairs
-        private class ColorPair
-        {
-            public Color BackColor { get; set; }
-            public Color ForeColor { get; set; }
-        }
 
 
     }
