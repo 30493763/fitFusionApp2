@@ -25,11 +25,11 @@ namespace fitFusionApp2
     {
 
         // Helper class to store color pairs of buttons
-        private class ColorPair
-        {
-            public Color BackColor { get; set; }
-            public Color ForeColor { get; set; }
-        }
+        //private class ColorPair
+        //{
+        //    public Color BackColor { get; set; }
+        //    public Color ForeColor { get; set; }
+        //}
 
         // Dictionary to store original button colors
         private Dictionary<Button, ColorPair> originalButtonColors = new Dictionary<Button, ColorPair>();
@@ -64,12 +64,6 @@ namespace fitFusionApp2
             frmPersonalDetails.Show();
             this.Hide();
         }
-
-        //private void Welcome_Load(object sender, EventArgs e)
-        //{
-        //    context = new FitFusionContext();
-
-        //}
 
         private void btnWelcome_Exit_Click_1(object sender, EventArgs e)
         {

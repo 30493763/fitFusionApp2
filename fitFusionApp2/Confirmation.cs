@@ -17,12 +17,12 @@ namespace fitFusionApp2
     {
 
         // Helper class to store color pairs
-        private class ColorPair
-        {
-            public Color BackColor { get; set; }
-            public Color ForeColor { get; set; }
+        //private class ColorPair
+        //{
+        //    public Color BackColor { get; set; }
+        //    public Color ForeColor { get; set; }
 
-        }
+        //}
 
         // Dictionary to store original button colors
         private Dictionary<Button, ColorPair> originalButtonColors = new Dictionary<Button, ColorPair>();

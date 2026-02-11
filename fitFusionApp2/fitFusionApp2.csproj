@@ -66,6 +66,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>FitFusionDBv2DataSet.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Models\colorPair.cs" />
     <Compile Include="PersonalDetails.cs">
       <SubType>Form</SubType>
     </Compile>
