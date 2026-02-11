@@ -149,7 +149,7 @@ namespace fitFusionApp2
                 // Invert colors
                 btn.BackColor = originalButtonColors[btn].ForeColor;
                 btn.ForeColor = originalButtonColors[btn].BackColor;
-                //btn.Cursor = Cursors.Hand;
+                btn.Cursor = Cursors.Hand;
             }
         }
 
@@ -161,7 +161,7 @@ namespace fitFusionApp2
                 // Restore original colors
                 btn.BackColor = originalButtonColors[btn].BackColor;
                 btn.ForeColor = originalButtonColors[btn].ForeColor;
-                //btn.Cursor = Cursors.Default;
+                btn.Cursor = Cursors.Default;
             }
         }
 

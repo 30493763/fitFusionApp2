@@ -14,6 +14,13 @@ namespace fitFusionApp2
 {
     public partial class PersonalDetails : Form
     {
+        // Helper class to store color pairs
+        private class ColorPair
+        {
+            public Color BackColor { get; set; }
+            public Color ForeColor { get; set; }
+        }
+
         // Dictionary to store original button colors
         private Dictionary<Button, ColorPair> originalButtonColors = new Dictionary<Button, ColorPair>();
 
@@ -23,9 +30,9 @@ namespace fitFusionApp2
             InitializeComponent();
 
             // Wire up hover events for buttons
-            SetupButtonHover(btnWelcome_Exit);
-            SetupButtonHover(btnClear);
-            SetupButtonHover(btnPersonalDetail_SignUp);
+            SetupButtonHoverEvents();
+ 
+
 
             // Wire up event handlers for radio buttons in membership type group
             foreach (Control control in grpMemberShipType.Controls)
@@ -584,6 +591,14 @@ namespace fitFusionApp2
         //*********************************************************************************************************
 
         // Setup hover events and store original colors
+
+        private void SetupButtonHoverEvents()
+        {
+            SetupButtonHover(btnWelcome_Exit);
+            SetupButtonHover(btnClear);
+            SetupButtonHover(btnPersonalDetail_SignUp);
+
+        }
         private void SetupButtonHover(Button btn)
         {
             originalButtonColors[btn] = new ColorPair
@@ -621,12 +636,7 @@ namespace fitFusionApp2
             }
         }
 
-        // Helper class to store color pairs
-        private class ColorPair
-        {
-            public Color BackColor { get; set; }
-            public Color ForeColor { get; set; }
-        }
+
     }// end of     public partial class frmSignUp : Form
 
 }
