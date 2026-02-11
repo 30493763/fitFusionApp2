@@ -108,7 +108,7 @@
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Welcome";
             this.Text = "WELCOME";
-            this.Load += new System.EventHandler(this.Welcome_Load);
+            //this.Load += new System.EventHandler(this.Welcome_Load);
             this.ResumeLayout(false);
 
         }

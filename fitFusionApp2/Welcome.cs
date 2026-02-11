@@ -26,7 +26,7 @@ namespace fitFusionApp2
         // Dictionary to store original button colors
         private Dictionary<Button, ColorPair> originalButtonColors = new Dictionary<Button, ColorPair>();
 
-        private FitFusionContext context;
+        //private FitFusionContext context;
         public Welcome()
         {
             InitializeComponent();
@@ -57,11 +57,11 @@ namespace fitFusionApp2
             this.Hide();
         }
 
-        private void Welcome_Load(object sender, EventArgs e)
-        {
-            context = new FitFusionContext();
+        //private void Welcome_Load(object sender, EventArgs e)
+        //{
+        //    context = new FitFusionContext();
 
-        }
+        //}
 
         private void btnWelcome_Exit_Click_1(object sender, EventArgs e)
         {
