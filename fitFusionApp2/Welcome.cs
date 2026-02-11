@@ -24,16 +24,6 @@ namespace fitFusionApp2
     public partial class Welcome : Form
     {
 
-        // Helper class to store color pairs of buttons
-        //private class ColorPair
-        //{
-        //    public Color BackColor { get; set; }
-        //    public Color ForeColor { get; set; }
-        //}
-
-        // Dictionary to store original button colors
-        private Dictionary<Button, ColorPair> originalButtonColors = new Dictionary<Button, ColorPair>();
-
         //private FitFusionContext context;
         public Welcome()
         {
@@ -73,17 +63,18 @@ namespace fitFusionApp2
         //*********************************************************************************************************
         // event handlers for button hover effects
         //*********************************************************************************************************
+
+        // Setup hover events and store original colors
         private void SetupButtonHoverEvents()
         {
             SetupButtonHover(btnWelcome_Exit);
             SetupButtonHover(btnWelcome_Regulation);
             SetupButtonHover(btnWelcome_SignUp);
         }
-
-        // Setup hover events and store original colors
+        
         private void SetupButtonHover(Button btn)
         {
-            originalButtonColors[btn] = new ColorPair
+            GlobalVariables.originalButtonColors[btn] = new ColorPair
             {
                 BackColor = btn.BackColor,
                 ForeColor = btn.ForeColor
@@ -97,11 +88,11 @@ namespace fitFusionApp2
         private void Button_MouseEnter(object sender, EventArgs e)
         {
             Button btn = sender as Button;
-            if (btn != null && originalButtonColors.ContainsKey(btn))
+            if (btn != null && GlobalVariables.originalButtonColors.ContainsKey(btn))
             {
                 // Invert colors
-                btn.BackColor = originalButtonColors[btn].ForeColor;
-                btn.ForeColor = originalButtonColors[btn].BackColor;
+                btn.BackColor = GlobalVariables.originalButtonColors[btn].ForeColor;
+                btn.ForeColor = GlobalVariables.originalButtonColors[btn].BackColor;
                 btn.Cursor = Cursors.Hand;
             }
         }
@@ -109,11 +100,11 @@ namespace fitFusionApp2
         private void Button_MouseLeave(object sender, EventArgs e)
         {
             Button btn = sender as Button;
-            if (btn != null && originalButtonColors.ContainsKey(btn))
+            if (btn != null && GlobalVariables.originalButtonColors.ContainsKey(btn))
             {
                 // Restore original colors
-                btn.BackColor = originalButtonColors[btn].BackColor;
-                btn.ForeColor = originalButtonColors[btn].ForeColor;
+                btn.BackColor = GlobalVariables.originalButtonColors[btn].BackColor;
+                btn.ForeColor = GlobalVariables.originalButtonColors[btn].ForeColor;
                 btn.Cursor = Cursors.Default;
             }
         }

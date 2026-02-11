@@ -14,17 +14,6 @@ namespace fitFusionApp2
 {
     public partial class PersonalDetails : Form
     {
-        // Helper class to store color pairs
-        //private class ColorPair
-        //{
-        //    public Color BackColor { get; set; }
-        //    public Color ForeColor { get; set; }
-        //}
-
-        // Dictionary to store original button colors
-        private Dictionary<Button, ColorPair> originalButtonColors = new Dictionary<Button, ColorPair>();
-
-
         public PersonalDetails()
         {
             InitializeComponent();
@@ -157,8 +146,6 @@ namespace fitFusionApp2
                 this.Hide();
             }
         }
-
-
 
 
         //*********************************************************************************************************
@@ -600,7 +587,7 @@ namespace fitFusionApp2
         }
         private void SetupButtonHover(Button btn)
         {
-            originalButtonColors[btn] = new ColorPair
+            GlobalVariables.originalButtonColors[btn] = new ColorPair
             {
                 BackColor = btn.BackColor,
                 ForeColor = btn.ForeColor
@@ -614,11 +601,11 @@ namespace fitFusionApp2
         private void Button_MouseEnter(object sender, EventArgs e)
         {
             Button btn = sender as Button;
-            if (btn != null && originalButtonColors.ContainsKey(btn))
+            if (btn != null && GlobalVariables.originalButtonColors.ContainsKey(btn))
             {
                 // Invert colors
-                btn.BackColor = originalButtonColors[btn].ForeColor;
-                btn.ForeColor = originalButtonColors[btn].BackColor;
+                btn.BackColor = GlobalVariables.originalButtonColors[btn].ForeColor;
+                btn.ForeColor = GlobalVariables.originalButtonColors[btn].BackColor;
                 btn.Cursor = Cursors.Hand;
             }
         }
@@ -626,16 +613,14 @@ namespace fitFusionApp2
         private void Button_MouseLeave(object sender, EventArgs e)
         {
             Button btn = sender as Button;
-            if (btn != null && originalButtonColors.ContainsKey(btn))
+            if (btn != null && GlobalVariables.originalButtonColors.ContainsKey(btn))
             {
                 // Restore original colors
-                btn.BackColor = originalButtonColors[btn].BackColor;
-                btn.ForeColor = originalButtonColors[btn].ForeColor;
+                btn.BackColor = GlobalVariables.originalButtonColors[btn].BackColor;
+                btn.ForeColor = GlobalVariables.originalButtonColors[btn].ForeColor;
                 btn.Cursor = Cursors.Default;
             }
         }
 
-
     }// end of     public partial class frmSignUp : Form
-
 }
