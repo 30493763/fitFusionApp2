@@ -23,6 +23,14 @@ namespace fitFusionApp2
 {
     public partial class Welcome : Form
     {
+
+        // Helper class to store color pairs of buttons
+        private class ColorPair
+        {
+            public Color BackColor { get; set; }
+            public Color ForeColor { get; set; }
+        }
+
         // Dictionary to store original button colors
         private Dictionary<Button, ColorPair> originalButtonColors = new Dictionary<Button, ColorPair>();
 
@@ -114,18 +122,5 @@ namespace fitFusionApp2
             }
         }
 
-        // Helper class to store color pairs
-        private class ColorPair
-        {
-            public Color BackColor { get; set; }
-            public Color ForeColor { get; set; }
-        }
-
-        //private void Welcome_Load_1(object sender, EventArgs e)
-        //{
-        //    //context = new FitFusionContext();
-        //    //btnWelcome_Exit.FlatStyle = FlatStyle.Flat;
-        //    //btnWelcome_Exit.FlatAppearance.BorderSize = 0;
-        //}
     }
 }
