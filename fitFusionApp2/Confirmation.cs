@@ -15,6 +15,18 @@ namespace fitFusionApp2
 {
     public partial class Confirmation : Form
     {
+
+        // Helper class to store color pairs
+        private class ColorPair
+        {
+            public Color BackColor { get; set; }
+            public Color ForeColor { get; set; }
+
+        }
+
+        // Dictionary to store original button colors
+        private Dictionary<Button, ColorPair> originalButtonColors = new Dictionary<Button, ColorPair>();
+
         // Store original button colors
         private Color btnExitOriginalBackColor;
         private Color btnExitOriginalForeColor;
@@ -101,6 +113,13 @@ namespace fitFusionApp2
             }
         }
 
+        private void btnConfirmation_BackToMain_Click(object sender, EventArgs e)
+        {
+            Welcome welcome = new Welcome();
+            welcome.Show();
+            this.Close();
+        }
+
         //*********************************************************************************************************
         // helper methods
         //*********************************************************************************************************
@@ -163,71 +182,111 @@ namespace fitFusionApp2
         //*********************************************************************************************************
         // event handlers for button hover effects
         //*********************************************************************************************************
+
         private void SetupButtonHoverEvents()
         {
-            // Store original colors for btnWelcome_Exit
-            btnExitOriginalBackColor = btnWelcome_Exit.BackColor;
-            btnExitOriginalForeColor = btnWelcome_Exit.ForeColor;
-            btnWelcome_Exit.MouseEnter += BtnWelcome_Exit_MouseEnter;
-            btnWelcome_Exit.MouseLeave += BtnWelcome_Exit_MouseLeave;
-
-            // Store original colors for btnConfirm
-            btnConfirmOriginalBackColor = btnConfirm.BackColor;
-            btnConfirmOriginalForeColor = btnConfirm.ForeColor;
-            btnConfirm.MouseEnter += BtnConfirm_MouseEnter;
-            btnConfirm.MouseLeave += BtnConfirm_MouseLeave;
-
-            // Store original colors for btnAmend
-            btnAmendOriginalBackColor = btnAmend.BackColor;
-            btnAmendOriginalForeColor = btnAmend.ForeColor;
-            btnAmend.MouseEnter += BtnAmend_MouseEnter;
-            btnAmend.MouseLeave += BtnAmend_MouseLeave;
+            SetupButtonHover(btnWelcome_Exit);
+            SetupButtonHover(btnConfirm);
+            SetupButtonHover(btnAmend);
+            SetupButtonHover(btnConfirmation_BackToMain);
         }
-
-        // btnWelcome_Exit hover events
-        private void BtnWelcome_Exit_MouseEnter(object sender, EventArgs e)
+        private void SetupButtonHover(Button btn)
         {
-            btnWelcome_Exit.BackColor = btnExitOriginalForeColor;
-            btnWelcome_Exit.ForeColor = btnExitOriginalBackColor;
+            originalButtonColors[btn] = new ColorPair
+            {
+                BackColor = btn.BackColor,
+                ForeColor = btn.ForeColor
+            };
+
+            btn.MouseEnter += Button_MouseEnter;
+            btn.MouseLeave += Button_MouseLeave;
+
         }
 
-        private void BtnWelcome_Exit_MouseLeave(object sender, EventArgs e)
+        private void Button_MouseEnter(object sender, EventArgs e)
         {
-            btnWelcome_Exit.BackColor = btnExitOriginalBackColor;
-            btnWelcome_Exit.ForeColor = btnExitOriginalForeColor;
+            Button btn = sender as Button;
+            if (btn != null && originalButtonColors.ContainsKey(btn))
+            {
+                // Invert colors
+                btn.BackColor = originalButtonColors[btn].ForeColor;
+                btn.ForeColor = originalButtonColors[btn].BackColor;
+                btn.Cursor = Cursors.Hand;
+            }
         }
 
-        // btnConfirm hover events
-        private void BtnConfirm_MouseEnter(object sender, EventArgs e)
+        private void Button_MouseLeave(object sender, EventArgs e)
         {
-            btnConfirm.BackColor = btnConfirmOriginalForeColor;
-            btnConfirm.ForeColor = btnConfirmOriginalBackColor;
-        }
+            Button btn = sender as Button;
+            if (btn != null && originalButtonColors.ContainsKey(btn))
+            {
+                // Restore original colors
+                btn.BackColor = originalButtonColors[btn].BackColor;
+                btn.ForeColor = originalButtonColors[btn].ForeColor;
+                btn.Cursor = Cursors.Default;
+            }
 
-        private void BtnConfirm_MouseLeave(object sender, EventArgs e)
-        {
-            btnConfirm.BackColor = btnConfirmOriginalBackColor;
-            btnConfirm.ForeColor = btnConfirmOriginalForeColor;
         }
+        //private void SetupButtonHoverEvents()
+        //{
+        //    // Store original colors for btnWelcome_Exit
+        //    btnExitOriginalBackColor = btnWelcome_Exit.BackColor;
+        //    btnExitOriginalForeColor = btnWelcome_Exit.ForeColor;
+        //    btnWelcome_Exit.MouseEnter += BtnWelcome_Exit_MouseEnter;
+        //    btnWelcome_Exit.MouseLeave += BtnWelcome_Exit_MouseLeave;
 
-        // btnAmend hover events
-        private void BtnAmend_MouseEnter(object sender, EventArgs e)
-        {
-            btnAmend.BackColor = btnAmendOriginalForeColor;
-            btnAmend.ForeColor = btnAmendOriginalBackColor;
-        }
+        //    // Store original colors for btnConfirm
+        //    btnConfirmOriginalBackColor = btnConfirm.BackColor;
+        //    btnConfirmOriginalForeColor = btnConfirm.ForeColor;
+        //    btnConfirm.MouseEnter += BtnConfirm_MouseEnter;
+        //    btnConfirm.MouseLeave += BtnConfirm_MouseLeave;
 
-        private void BtnAmend_MouseLeave(object sender, EventArgs e)
-        {
-            btnAmend.BackColor = btnAmendOriginalBackColor;
-            btnAmend.ForeColor = btnAmendOriginalForeColor;
-        }
+        //    // Store original colors for btnAmend
+        //    btnAmendOriginalBackColor = btnAmend.BackColor;
+        //    btnAmendOriginalForeColor = btnAmend.ForeColor;
+        //    btnAmend.MouseEnter += BtnAmend_MouseEnter;
+        //    btnAmend.MouseLeave += BtnAmend_MouseLeave;
+        //}
 
-        private void btnRegulation_Close_Click(object sender, EventArgs e)
-        {
-            Welcome welcome = new Welcome();
-            welcome.Show();
-            this.Close();
-        }
+        //// btnWelcome_Exit hover events
+        //private void BtnWelcome_Exit_MouseEnter(object sender, EventArgs e)
+        //{
+        //    btnWelcome_Exit.BackColor = btnExitOriginalForeColor;
+        //    btnWelcome_Exit.ForeColor = btnExitOriginalBackColor;
+        //}
+
+        //private void BtnWelcome_Exit_MouseLeave(object sender, EventArgs e)
+        //{
+        //    btnWelcome_Exit.BackColor = btnExitOriginalBackColor;
+        //    btnWelcome_Exit.ForeColor = btnExitOriginalForeColor;
+        //}
+
+        //// btnConfirm hover events
+        //private void BtnConfirm_MouseEnter(object sender, EventArgs e)
+        //{
+        //    btnConfirm.BackColor = btnConfirmOriginalForeColor;
+        //    btnConfirm.ForeColor = btnConfirmOriginalBackColor;
+        //}
+
+        //private void BtnConfirm_MouseLeave(object sender, EventArgs e)
+        //{
+        //    btnConfirm.BackColor = btnConfirmOriginalBackColor;
+        //    btnConfirm.ForeColor = btnConfirmOriginalForeColor;
+        //}
+
+        //// btnAmend hover events
+        //private void BtnAmend_MouseEnter(object sender, EventArgs e)
+        //{
+        //    btnAmend.BackColor = btnAmendOriginalForeColor;
+        //    btnAmend.ForeColor = btnAmendOriginalBackColor;
+        //}
+
+        //private void BtnAmend_MouseLeave(object sender, EventArgs e)
+        //{
+        //    btnAmend.BackColor = btnAmendOriginalBackColor;
+        //    btnAmend.ForeColor = btnAmendOriginalForeColor;
+        //}
+
+
     }
 }

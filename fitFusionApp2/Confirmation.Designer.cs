@@ -65,7 +65,7 @@
             this.lblConfirmation_AdditionalPerks = new System.Windows.Forms.Label();
             this.lblConfirmationPersonalInformation = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
-            this.btnRegulation_Close = new System.Windows.Forms.Button();
+            this.btnConfirmation_BackToMain = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.membersBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fitFusionDBv2DataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -428,21 +428,21 @@
             this.label1.TabIndex = 21;
             this.label1.Text = "MEMBERSHIP SUMMARY";
             // 
-            // btnRegulation_Close
+            // btnConfirmation_BackToMain
             // 
-            this.btnRegulation_Close.BackColor = System.Drawing.Color.MediumPurple;
-            this.btnRegulation_Close.FlatAppearance.BorderColor = System.Drawing.Color.White;
-            this.btnRegulation_Close.FlatAppearance.BorderSize = 5;
-            this.btnRegulation_Close.Font = new System.Drawing.Font("Arial Rounded MT Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRegulation_Close.ForeColor = System.Drawing.SystemColors.Control;
-            this.btnRegulation_Close.Location = new System.Drawing.Point(387, 620);
-            this.btnRegulation_Close.Margin = new System.Windows.Forms.Padding(4);
-            this.btnRegulation_Close.Name = "btnRegulation_Close";
-            this.btnRegulation_Close.Size = new System.Drawing.Size(267, 60);
-            this.btnRegulation_Close.TabIndex = 32;
-            this.btnRegulation_Close.Text = "BACK TO MAIN";
-            this.btnRegulation_Close.UseVisualStyleBackColor = false;
-            this.btnRegulation_Close.Click += new System.EventHandler(this.btnRegulation_Close_Click);
+            this.btnConfirmation_BackToMain.BackColor = System.Drawing.Color.MediumPurple;
+            this.btnConfirmation_BackToMain.FlatAppearance.BorderColor = System.Drawing.Color.White;
+            this.btnConfirmation_BackToMain.FlatAppearance.BorderSize = 5;
+            this.btnConfirmation_BackToMain.Font = new System.Drawing.Font("Arial Rounded MT Bold", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnConfirmation_BackToMain.ForeColor = System.Drawing.SystemColors.Control;
+            this.btnConfirmation_BackToMain.Location = new System.Drawing.Point(387, 620);
+            this.btnConfirmation_BackToMain.Margin = new System.Windows.Forms.Padding(4);
+            this.btnConfirmation_BackToMain.Name = "btnConfirmation_BackToMain";
+            this.btnConfirmation_BackToMain.Size = new System.Drawing.Size(267, 60);
+            this.btnConfirmation_BackToMain.TabIndex = 32;
+            this.btnConfirmation_BackToMain.Text = "BACK TO MAIN";
+            this.btnConfirmation_BackToMain.UseVisualStyleBackColor = false;
+            this.btnConfirmation_BackToMain.Click += new System.EventHandler(this.btnConfirmation_BackToMain_Click);
             // 
             // Confirmation
             // 
@@ -450,7 +450,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlText;
             this.ClientSize = new System.Drawing.Size(1045, 690);
-            this.Controls.Add(this.btnRegulation_Close);
+            this.Controls.Add(this.btnConfirmation_BackToMain);
             this.Controls.Add(this.lblConfirmation_MonthlyCost_Amount);
             this.Controls.Add(this.lblConfirmation_AdditionalPerks_Selected);
             this.Controls.Add(this.lblConfirmation_Email);
@@ -517,6 +517,6 @@
         private System.Windows.Forms.Label lblConfirmation_AdditionalPerks;
         private System.Windows.Forms.Label lblConfirmationPersonalInformation;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btnRegulation_Close;
+        private System.Windows.Forms.Button btnConfirmation_BackToMain;
     }
 }

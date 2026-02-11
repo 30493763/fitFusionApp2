@@ -33,7 +33,6 @@ namespace fitFusionApp2
             SetupButtonHoverEvents();
  
 
-
             // Wire up event handlers for radio buttons in membership type group
             foreach (Control control in grpMemberShipType.Controls)
             {
