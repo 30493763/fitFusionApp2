@@ -111,17 +111,17 @@ namespace fitFusionApp2
         private void btnWelcome_SignUp_Click(object sender, EventArgs e)
         {
             // Validate all inputs is not Empty
-            if (ValidateInputsIsNotEmpty())
+            if (ValidateInputsIsNotEmpty() && !GlobalVariables.editMode)
             {
 
-                if (!ValidatePhoneNumber(txtTelephone.Text) || !ValidateAge(txtAge.Text) || !ValidatePostCode(txtPostCode.Text) || !ValidateEmail(txtEmail.Text))
+                if (!ValidateForename(txtForename.Text) || !ValidateSurname(txtSurName.Text) || !ValidatePhoneNumber(txtTelephone.Text) || !ValidateAge(txtAge.Text) || !ValidatePostCode(txtPostCode.Text) || !ValidateEmail(txtEmail.Text))
                     return; // Exit if age/ phone number/ postcode/ email verification fails
 
 
                 Member member = new Member()
                 {
                     Forename = txtForename.Text.Trim(),
-                    Surname = txtSurName.Text.Trim(),
+                    Surname = txtSurName.Text.ToUpper().Trim(),
                     Title = cmbTitle.SelectedItem.ToString(),
                     Age = int.Parse(txtAge.Text.Trim()),
                     PhoneNumber = txtTelephone.Text.Trim(),
@@ -141,7 +141,14 @@ namespace fitFusionApp2
 
                 //MessageBox.Show("Member information captured successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 // If validation passes, proceed to confirmation form
+
                 Confirmation frmConfirmation = new Confirmation(member);
+                frmConfirmation.Show();
+                this.Hide();
+            }
+            else if (GlobalVariables.editMode)
+            {
+                Confirmation frmConfirmation = new Confirmation(GlobalVariables.fakeMember);
                 frmConfirmation.Show();
                 this.Hide();
             }
@@ -191,6 +198,62 @@ namespace fitFusionApp2
             }
 
             // All validations passed
+            return true;
+        }
+
+        // validation for forename - using Regex to ensure only alphabetic characters and spaces are allowed
+        private bool ValidateForename(string forenameInput)
+        {
+            // Forename regex pattern - only letters and spaces allowed
+            string forenamePattern = @"^[a-zA-Z\s]+$";
+
+            string forename = forenameInput.Trim();
+
+            if (string.IsNullOrWhiteSpace(forename))
+            {
+                ShowErrorMessage("Please enter a forename.");
+                txtForename.Focus();
+                return false;
+            }
+
+            if (!Regex.IsMatch(forename, forenamePattern))
+            {
+                ShowErrorMessage("Please enter a valid forename (letters and spaces only, no numbers or special characters).");
+                txtForename.Focus();
+                return false;
+            }
+            return true;
+        }
+
+        // validation for surname - using Regex to ensure only alphabetic characters and spaces are allowed, and must be all uppercase
+        private bool ValidateSurname(string surnameInput)
+        {
+            // Surname regex pattern - only letters and spaces allowed
+            string surnamePattern = @"^[a-zA-Z\s]+$";
+
+            string surname = surnameInput.Trim();
+
+            if (string.IsNullOrWhiteSpace(surname))
+            {
+                ShowErrorMessage("Please enter a surname.");
+                txtSurName.Focus();
+                return false;
+            }
+
+            if (!Regex.IsMatch(surname, surnamePattern))
+            {
+                ShowErrorMessage("Please enter a valid surname (letters and spaces only, no numbers or special characters).");
+                txtSurName.Focus();
+                return false;
+            }
+
+            if (surname != surname.ToUpper())
+            {
+                ShowErrorMessage("Please enter surname in capital letters only.");
+                txtSurName.Focus();
+                return false;
+            }
+
             return true;
         }
 
@@ -274,6 +337,8 @@ namespace fitFusionApp2
             return true;
 
         }
+
+
         //validation for UK postcode
         private bool ValidatePostCode(string postcodeInput)
         {

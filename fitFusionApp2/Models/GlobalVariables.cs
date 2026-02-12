@@ -10,6 +10,9 @@ namespace fitFusionApp2.Models
 {
     public static class GlobalVariables
     {
+        public static bool editMode = false;
+
+
         public static Dictionary<Button, ColorPair> originalButtonColors { get; set; } = new Dictionary<Button, ColorPair>();
 
         public static int minAge = 16; 
@@ -26,6 +29,24 @@ namespace fitFusionApp2.Models
         public static decimal defaultPerkCost = 10m;
         
         public static decimal directDebitDiscount = 0.9m;
+
+        public static Member fakeMember = new Member()
+        {
+            Title = "Mr",
+            Forename = "John",
+            Surname = "DOE",
+            Age = 30,
+            Email = "john.doe@example.com",
+            PhoneNumber = "0123456789",
+            HouseNumber = "12",
+            Street = "High Street",
+            TownCity = "Anytown",
+            PostCode = "SW1A 1AA",
+            MemberShipType = "Peak",
+            AdditionalPerks = "Personal Trainer, Spa Treatments",
+            PaymentMethod = "Direct Debit",
+            TotalPaymentAmount = 60m
+        };
 
 
     }

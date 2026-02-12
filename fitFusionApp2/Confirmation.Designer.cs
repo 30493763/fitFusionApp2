@@ -409,7 +409,7 @@
             // memberShipTypeDataGridViewTextBoxColumn
             // 
             this.memberShipTypeDataGridViewTextBoxColumn.DataPropertyName = "MemberShipType";
-            this.memberShipTypeDataGridViewTextBoxColumn.HeaderText = "MemberShipType";
+            this.memberShipTypeDataGridViewTextBoxColumn.HeaderText = "Member Ship Type";
             this.memberShipTypeDataGridViewTextBoxColumn.MinimumWidth = 6;
             this.memberShipTypeDataGridViewTextBoxColumn.Name = "memberShipTypeDataGridViewTextBoxColumn";
             this.memberShipTypeDataGridViewTextBoxColumn.Width = 125;
@@ -417,7 +417,7 @@
             // additionalPerksDataGridViewTextBoxColumn
             // 
             this.additionalPerksDataGridViewTextBoxColumn.DataPropertyName = "AdditionalPerks";
-            this.additionalPerksDataGridViewTextBoxColumn.HeaderText = "AdditionalPerks";
+            this.additionalPerksDataGridViewTextBoxColumn.HeaderText = "Additional Perks";
             this.additionalPerksDataGridViewTextBoxColumn.MinimumWidth = 6;
             this.additionalPerksDataGridViewTextBoxColumn.Name = "additionalPerksDataGridViewTextBoxColumn";
             this.additionalPerksDataGridViewTextBoxColumn.Width = 125;
@@ -425,7 +425,7 @@
             // paymentMethodDataGridViewTextBoxColumn
             // 
             this.paymentMethodDataGridViewTextBoxColumn.DataPropertyName = "PaymentMethod";
-            this.paymentMethodDataGridViewTextBoxColumn.HeaderText = "PaymentMethod";
+            this.paymentMethodDataGridViewTextBoxColumn.HeaderText = "Payment Method";
             this.paymentMethodDataGridViewTextBoxColumn.MinimumWidth = 6;
             this.paymentMethodDataGridViewTextBoxColumn.Name = "paymentMethodDataGridViewTextBoxColumn";
             this.paymentMethodDataGridViewTextBoxColumn.Width = 125;
@@ -433,7 +433,7 @@
             // totalPaymentAmountDataGridViewTextBoxColumn
             // 
             this.totalPaymentAmountDataGridViewTextBoxColumn.DataPropertyName = "TotalPaymentAmount";
-            this.totalPaymentAmountDataGridViewTextBoxColumn.HeaderText = "TotalPaymentAmount";
+            this.totalPaymentAmountDataGridViewTextBoxColumn.HeaderText = "Total Payment Amount £";
             this.totalPaymentAmountDataGridViewTextBoxColumn.MinimumWidth = 6;
             this.totalPaymentAmountDataGridViewTextBoxColumn.Name = "totalPaymentAmountDataGridViewTextBoxColumn";
             this.totalPaymentAmountDataGridViewTextBoxColumn.Width = 125;
