@@ -228,7 +228,7 @@ namespace fitFusionApp2
                 return false;
             }
 
-            // Parse and check if age is less than 200
+            // Parse and check if age is less than GlobalVariables.maxAge
             if (int.TryParse(age, out int ageValue))
             {
                 if (ageValue < GlobalVariables.minAge)
@@ -424,15 +424,15 @@ namespace fitFusionApp2
                     {
                         if (radio.Name == "rdbPeak")
                         {
-                            totalCost += 40m;
+                            totalCost += GlobalVariables.costPeak;
                         }
                         else if (radio.Name == "rdbOffPeak")
-                        {
-                            totalCost += 25m;
+                        { 
+                            totalCost += GlobalVariables.costOffPeak;
                         }
                         else if (radio.Name == "rdbStudent")
                         {
-                            totalCost += 18m;
+                            totalCost+= GlobalVariables.costStudent;
                         }
                         break;
                     }
@@ -447,28 +447,28 @@ namespace fitFusionApp2
                 // Adjust these costs based on your actual perk prices
                 if (perkName.Contains("Personal") || perkName.Contains("Trainers") || perkName.Equals("personal trainer"))
                 {
-                    totalCost += 15m;
+                    totalCost += GlobalVariables.personalTrainer;
                 }
                 else if (perkName.Contains("Spa") || perkName.Contains("Treatments") || perkName.Equals("spa treatments"))
                 {
-                    totalCost += 20m;
+                    totalCost += GlobalVariables.spa;
                 }
                 else if (perkName.Contains("Guest") || perkName.Contains("Allocation") || perkName.Equals("Guest allocation"))
                 {
-                    totalCost += 10m;
+                    totalCost += GlobalVariables.guestAllocation;
                 }
                 else if (perkName.Contains("Locker") || perkName.Contains("ON-site") || perkName.Equals("on-site locker"))
                 {
-                    totalCost += 5m;
+                    totalCost += GlobalVariables.onSiteLocker;
                 }
                 else
                 {
                     // Default additional perk cost
-                    totalCost += 10m;
+                    totalCost += GlobalVariables.defaultPerkCost;
                 }
             }
 
-            // Apply direct debit discount (10% off)
+            // Apply direct debit discount
             foreach (Control control in grpPaymentMethod.Controls)
             {
                 if (control is RadioButton)
@@ -476,7 +476,7 @@ namespace fitFusionApp2
                     RadioButton radio = (RadioButton)control;
                     if (radio.Checked && radio.Name == "rdbDirectDebit")
                     {
-                        totalCost = totalCost * 0.9m; // 10% discount
+                        totalCost = totalCost * GlobalVariables.directDebitDiscount; 
                         break;
                     }
                 }
