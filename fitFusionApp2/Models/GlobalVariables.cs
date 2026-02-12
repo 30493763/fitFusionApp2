@@ -12,5 +12,6 @@ namespace fitFusionApp2.Models
     {
         public static Dictionary<Button, ColorPair> originalButtonColors { get; set; } = new Dictionary<Button, ColorPair>();
 
+        public static int minAge = 16; public static int maxAge = 100;
     }
 }

@@ -152,6 +152,7 @@ namespace fitFusionApp2
         // Validation Methods
         //*********************************************************************************************************
 
+        //Method to validate that all required inputs are not empty
         private bool ValidateInputsIsNotEmpty()
         {
             // Validate title combo box
@@ -193,7 +194,8 @@ namespace fitFusionApp2
             return true;
         }
 
-        // validation for telephone number
+        // validation for telephone number - using Regex to ensure must be exactly 10 digits
+        // no letters, spaces, or special characters allowed
         private bool ValidatePhoneNumber(string phoneInput)
         {
             // Phone number regex pattern - exactly 10 digits
@@ -211,7 +213,7 @@ namespace fitFusionApp2
             return true;
         }
 
-        // validation for age
+        // validation for age with regex to ensure only numeric values are entered, and age must be between 18 and 199
         private bool ValidateAge(string ageInput)
         {
             // Age regex pattern - 1 to 3 digits
@@ -229,16 +231,16 @@ namespace fitFusionApp2
             // Parse and check if age is less than 200
             if (int.TryParse(age, out int ageValue))
             {
-                if (ageValue < 18)
+                if (ageValue < GlobalVariables.minAge)
                 {
-                    ShowErrorMessage("Age must be at least 18.");
+                    ShowErrorMessage($"Age must be at least {GlobalVariables.minAge}.");
                     txtAge.Focus();
                     return false;
                 }
 
-                if (ageValue >= 200)
+                if (ageValue >= GlobalVariables.maxAge)
                 {
-                    ShowErrorMessage("Please enter a valid age (must be less than 200).");
+                    ShowErrorMessage($"Please enter a valid age (must be less than {GlobalVariables.maxAge}).");
                     txtAge.Focus();
                     return false;
                 }
