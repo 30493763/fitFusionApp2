@@ -114,7 +114,7 @@ namespace fitFusionApp2
             if (ValidateInputsIsNotEmpty() && !GlobalVariables.editMode)
             {
 
-                if (!ValidateForename(txtForename.Text) || !ValidateSurname(txtSurName.Text) || !ValidatePhoneNumber(txtTelephone.Text) || !ValidateAge(txtAge.Text) || !ValidatePostCode(txtPostCode.Text) || !ValidateEmail(txtEmail.Text))
+                if (!ValidateForename(txtForename.Text) || !ValidateSurname(txtSurName.Text) || !ValidatePhoneNumber(txtTelephone.Text) || !ValidateAge(txtAge.Text) || !ValidatePostCode(txtPostCode.Text) || !ValidateHouseNumber(txtHouseNumber.Text) || !ValidateEmail(txtEmail.Text))
                     return; // Exit if age/ phone number/ postcode/ email verification fails
 
 
@@ -312,6 +312,31 @@ namespace fitFusionApp2
             {
                 ShowErrorMessage("Please enter a valid numeric age.");
                 txtAge.Focus();
+                return false;
+            }
+
+            return true;
+        }
+
+        // validation for house number - using Regex to ensure only numeric values are allowed
+        private bool ValidateHouseNumber(string houseNumberInput)
+        {
+            // House number regex pattern - only digits allowed
+            string houseNumberPattern = @"^\d+$";
+
+            string houseNumber = houseNumberInput.Trim();
+
+            if (string.IsNullOrWhiteSpace(houseNumber))
+            {
+                ShowErrorMessage("Please enter a house number.");
+                txtHouseNumber.Focus();
+                return false;
+            }
+
+            if (!Regex.IsMatch(houseNumber, houseNumberPattern))
+            {
+                ShowErrorMessage("Please enter a valid house number (numbers only, no letters or special characters).");
+                txtHouseNumber.Focus();
                 return false;
             }
 
