@@ -22,8 +22,7 @@ namespace fitFusionApp2.Models
             btn.MouseLeave += Button_MouseLeave;
         }// end of public static void SetupButtonHover(Button btn)
 
-
-        public static void Button_MouseEnter(object sender, EventArgs e)
+        private static void Button_MouseEnter(object sender, EventArgs e)
         {
             Button btn = sender as Button;
             if (btn != null && GlobalVariables.originalButtonColors.ContainsKey(btn))
@@ -35,7 +34,7 @@ namespace fitFusionApp2.Models
             }
         }// end of Button_MouseEnter
 
-        public static void Button_MouseLeave(object sender, EventArgs e)
+        private static void Button_MouseLeave(object sender, EventArgs e)
         {
             Button btn = sender as Button;
             if (btn != null && GlobalVariables.originalButtonColors.ContainsKey(btn))
