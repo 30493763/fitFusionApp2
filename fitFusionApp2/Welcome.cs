@@ -67,47 +67,9 @@ namespace fitFusionApp2
         // Setup hover events and store original colors
         private void SetupButtonHoverEvents()
         {
-            SetupButtonHover(btnWelcome_Exit);
-            SetupButtonHover(btnWelcome_Regulation);
-            SetupButtonHover(btnWelcome_SignUp);
+            CommonMethods.SetupButtonHover(btnWelcome_Exit);
+            CommonMethods.SetupButtonHover(btnWelcome_Regulation);
+            CommonMethods.SetupButtonHover(btnWelcome_SignUp);
         }
-        
-        private void SetupButtonHover(Button btn)
-        {
-            GlobalVariables.originalButtonColors[btn] = new ColorPair
-            {
-                BackColor = btn.BackColor,
-                ForeColor = btn.ForeColor
-            };
-
-            btn.MouseEnter += Button_MouseEnter;
-            btn.MouseLeave += Button_MouseLeave;
-        }
-
-        // Mouse hover event handlers
-        private void Button_MouseEnter(object sender, EventArgs e)
-        {
-            Button btn = sender as Button;
-            if (btn != null && GlobalVariables.originalButtonColors.ContainsKey(btn))
-            {
-                // Invert colors
-                btn.BackColor = GlobalVariables.originalButtonColors[btn].ForeColor;
-                btn.ForeColor = GlobalVariables.originalButtonColors[btn].BackColor;
-                btn.Cursor = Cursors.Hand;
-            }
-        }
-
-        private void Button_MouseLeave(object sender, EventArgs e)
-        {
-            Button btn = sender as Button;
-            if (btn != null && GlobalVariables.originalButtonColors.ContainsKey(btn))
-            {
-                // Restore original colors
-                btn.BackColor = GlobalVariables.originalButtonColors[btn].BackColor;
-                btn.ForeColor = GlobalVariables.originalButtonColors[btn].ForeColor;
-                btn.Cursor = Cursors.Default;
-            }
-        }
-
     }
 }

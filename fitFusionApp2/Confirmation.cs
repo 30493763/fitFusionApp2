@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using System.Data.Entity;
 
 
+
 namespace fitFusionApp2
 {
     public partial class Confirmation : Form
@@ -166,48 +167,10 @@ namespace fitFusionApp2
 
         private void SetupButtonHoverEvents()
         {
-            SetupButtonHover(btnWelcome_Exit);
-            SetupButtonHover(btnConfirm);
-            SetupButtonHover(btnAmend);
-            SetupButtonHover(btnConfirmation_BackToMain);
+            CommonMethods.SetupButtonHover(btnWelcome_Exit);
+            CommonMethods.SetupButtonHover(btnConfirm);
+            CommonMethods.SetupButtonHover(btnAmend);
+            CommonMethods.SetupButtonHover(btnConfirmation_BackToMain);
         }
-        private void SetupButtonHover(Button btn)
-        {
-            GlobalVariables.originalButtonColors[btn] = new ColorPair
-            {
-                BackColor = btn.BackColor,
-                ForeColor = btn.ForeColor
-            };
-
-            btn.MouseEnter += Button_MouseEnter;
-            btn.MouseLeave += Button_MouseLeave;
-
-        }
-
-        private void Button_MouseEnter(object sender, EventArgs e)
-        {
-            Button btn = sender as Button;
-            if (btn != null && GlobalVariables.originalButtonColors.ContainsKey(btn))
-            {
-                // Invert colors
-                btn.BackColor = GlobalVariables.originalButtonColors[btn].ForeColor;
-                btn.ForeColor = GlobalVariables.originalButtonColors[btn].BackColor;
-                btn.Cursor = Cursors.Hand;
-            }
-        }
-
-        private void Button_MouseLeave(object sender, EventArgs e)
-        {
-            Button btn = sender as Button;
-            if (btn != null && GlobalVariables.originalButtonColors.ContainsKey(btn))
-            {
-                // Restore original colors
-                btn.BackColor = GlobalVariables.originalButtonColors[btn].BackColor;
-                btn.ForeColor = GlobalVariables.originalButtonColors[btn].ForeColor;
-                btn.Cursor = Cursors.Default;
-            }
-
-        }
-
     }
 }
