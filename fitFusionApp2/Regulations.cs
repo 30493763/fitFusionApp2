@@ -113,9 +113,13 @@ namespace fitFusionApp2
 
         private void SetupButtonHoverEvents()
         {
-            CommonMethods.SetupButtonHover(btnRegulation_Exit);
-            CommonMethods.SetupButtonHover(btnRegulation_Close);
-            CommonMethods.SetupButtonHover(btnBackToTop);
+            foreach (Control control in this.Controls)
+            {
+                if (control is Button)
+                {
+                    CommonMethods.SetupButtonHover((Button)control);
+                }
+            }
         }
 
     }
