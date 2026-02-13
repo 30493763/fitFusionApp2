@@ -202,7 +202,7 @@ namespace fitFusionApp2
         }
 
         // validation for forename - using Regex to ensure only alphabetic characters and spaces are allowed
-        private bool ValidateForename(string forenameInput)
+        internal bool ValidateForename(string forenameInput)
         {
             // Forename regex pattern - only letters and spaces allowed
             string forenamePattern = @"^[a-zA-Z\s]+$";
@@ -226,7 +226,7 @@ namespace fitFusionApp2
         }
 
         // validation for surname - using Regex to ensure only alphabetic characters and spaces are allowed, and must be all uppercase
-        private bool ValidateSurname(string surnameInput)
+        internal bool ValidateSurname(string surnameInput)
         {
             // Surname regex pattern - only letters and spaces allowed
             string surnamePattern = @"^[a-zA-Z\s]+$";
@@ -259,7 +259,7 @@ namespace fitFusionApp2
 
         // validation for telephone number - using Regex to ensure must be exactly 10 digits
         // no letters, spaces, or special characters allowed
-        private bool ValidatePhoneNumber(string phoneInput)
+        internal bool ValidatePhoneNumber(string phoneInput)
         {
             // Phone number regex pattern - exactly 10 digits
             string phonePattern = @"^\d{10}$";
@@ -276,8 +276,8 @@ namespace fitFusionApp2
             return true;
         }
 
-        // validation for age with regex to ensure only numeric values are entered, and age must be between 18 and 199
-        private bool ValidateAge(string ageInput)
+        // validation for age with regex to ensure only numeric values are entered, and age must be between 16 and 99 (inclusive)
+        internal bool ValidateAge(string ageInput)
         {
             // Age regex pattern - 1 to 3 digits
             string agePattern = @"^\d{1,3}$";
@@ -319,7 +319,7 @@ namespace fitFusionApp2
         }
 
         // validation for house number - using Regex to ensure only numeric values are allowed
-        private bool ValidateHouseNumber(string houseNumberInput)
+        internal bool ValidateHouseNumber(string houseNumberInput)
         {
             // House number regex pattern - only digits allowed
             string houseNumberPattern = @"^\d+$";
@@ -344,7 +344,7 @@ namespace fitFusionApp2
         }
 
         // validation for email address
-        private bool ValidateEmail(string emailInput)
+        internal bool ValidateEmail(string emailInput)
         {
             // Email regex pattern
             // Format: username@domain.extension
@@ -365,7 +365,7 @@ namespace fitFusionApp2
 
 
         //validation for UK postcode
-        private bool ValidatePostCode(string postcodeInput)
+        internal bool ValidatePostCode(string postcodeInput)
         {
             // UK postcode regex pattern
             // Format: A9 9AA, A99 9AA, A9A 9AA, AA9 9AA, AA99 9AA, AA9A 9AA
@@ -500,7 +500,7 @@ namespace fitFusionApp2
 
         }
         // method to calculate monthly cost
-        private decimal CalculateMonthlyCost()
+        internal decimal CalculateMonthlyCost()
         {
             decimal totalCost = 0m;
 
