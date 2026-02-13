@@ -276,7 +276,7 @@ namespace fitFusionApp2
             return true;
         }
 
-        // validation for age with regex to ensure only numeric values are entered, and age must be between 18 and 199
+        // validation for age with regex to ensure only numeric values are entered, and age must be between 16 and 99 (inclusive)
         internal bool ValidateAge(string ageInput)
         {
             // Age regex pattern - 1 to 3 digits

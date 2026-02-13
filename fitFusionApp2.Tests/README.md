@@ -5,7 +5,7 @@ Comprehensive unit test project for the fitFusionApp2 solution using MSTest fram
 ## Overview
 
 This test project provides complete test coverage for the fitFusionApp2 application, including:
-- **89 Total Test Methods**
+- **83 Total Test Methods**
 - Validation logic testing
 - Cost calculation testing
 - Global constants verification
@@ -14,7 +14,7 @@ This test project provides complete test coverage for the fitFusionApp2 applicat
 
 ```
 fitFusionApp2.Tests/
-├── ValidationTests.cs          (58 test methods)
+├── ValidationTests.cs          (50 test methods)
 │   ├── ValidateForename Tests (6 tests)
 │   ├── ValidateSurname Tests (6 tests)
 │   ├── ValidatePhoneNumber Tests (6 tests)
@@ -22,12 +22,12 @@ fitFusionApp2.Tests/
 │   ├── ValidateEmail Tests (8 tests)
 │   ├── ValidatePostCode Tests (10 tests)
 │   └── ValidateHouseNumber Tests (6 tests)
-├── CostCalculationTests.cs     (16 test methods)
+├── CostCalculationTests.cs     (17 test methods)
 │   ├── Base Membership Cost Tests (3 tests)
 │   ├── Additional Perks Tests (6 tests)
 │   ├── Direct Debit Discount Tests (3 tests)
 │   └── Complex Scenarios Tests (5 tests)
-├── GlobalVariablesTests.cs     (15 test methods)
+├── GlobalVariablesTests.cs     (16 test methods)
 │   ├── Age Constants Tests (2 tests)
 │   ├── Membership Cost Constants Tests (3 tests)
 │   ├── Additional Perks Cost Constants Tests (4 tests)
@@ -112,7 +112,7 @@ dotnet test fitFusionApp2.sln
 
 ## Test Coverage
 
-### ValidationTests.cs (58 tests)
+### ValidationTests.cs (50 tests)
 
 #### ValidateForename (6 tests)
 - ✓ Valid forename (letters only)
@@ -173,7 +173,7 @@ dotnet test fitFusionApp2.sln
 - ✗ Empty house number
 - ✗ Negative house number
 
-### CostCalculationTests.cs (16 tests)
+### CostCalculationTests.cs (17 tests)
 
 #### Base Membership Costs (3 tests)
 - Peak membership: £40
@@ -200,7 +200,7 @@ dotnet test fitFusionApp2.sln
 - Peak + All Perks + Direct Debit: £81
 - Off-Peak + Personal Trainer + Direct Debit: £36
 
-### GlobalVariablesTests.cs (15 tests)
+### GlobalVariablesTests.cs (16 tests)
 
 #### Constants Verification
 - minAge = 16
@@ -224,7 +224,7 @@ dotnet test fitFusionApp2.sln
 
 ## Expected Test Results
 
-All 89 tests should pass successfully, providing:
+All 83 tests should pass successfully, providing:
 - **80%+ code coverage** on validation logic
 - **100% code coverage** on cost calculation methods
 - **100% coverage** on global constants
