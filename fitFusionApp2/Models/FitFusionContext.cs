@@ -13,7 +13,7 @@ namespace fitFusionApp2.Models
         public DbSet<Member> Members { get; set; }
 
         // this is the constructor that tells the context which database to connect to
-        public FitFusionContext() : base("FitFusionConnectionv2")
+        public FitFusionContext() : base("fitFusionApp2.Properties.Settings.FitFusionConnectionv2ConnectionString")
         {
             Database.SetInitializer(new FitFusionDatabaseInitializer());
         }
