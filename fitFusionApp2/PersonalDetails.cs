@@ -44,6 +44,12 @@ namespace fitFusionApp2
             chkBoxAdditionalPerks.ItemCheck += chkBoxAdditionalPerks_ItemCheck;
 
             updateTotalCost();
+
+            // If in edit mode, populate form with fakeMember data
+            if (GlobalVariables.editMode && GlobalVariables.fakeMember != null)
+            {
+                PopulateFormWithMemberData(GlobalVariables.fakeMember);
+            }
         }
 
 
@@ -110,7 +116,7 @@ namespace fitFusionApp2
         }
         private void btnWelcome_SignUp_Click(object sender, EventArgs e)
         {
-            // Validate all inputs is not Empty
+            //   all inputs is not Empty
             if (ValidateInputsIsNotEmpty() && !GlobalVariables.editMode)
             {
 
@@ -148,7 +154,36 @@ namespace fitFusionApp2
             }
             else if (GlobalVariables.editMode)
             {
-                Confirmation frmConfirmation = new Confirmation(GlobalVariables.fakeMember);
+                // Validate inputs before proceeding
+                if (!ValidateForename(txtForename.Text) || !ValidateSurname(txtSurName.Text) || 
+                    !ValidatePhoneNumber(txtTelephone.Text) || !ValidateAge(txtAge.Text) || 
+                    !ValidatePostCode(txtPostCode.Text) || !ValidateHouseNumber(txtHouseNumber.Text) || 
+                    !ValidateEmail(txtEmail.Text))
+                    return;
+
+                // Create updated member with values from form inputs
+                Member updatedMember = new Member()
+                {
+                    MemberID = GlobalVariables.fakeMember.MemberID, // Preserve the member ID
+                    Forename = txtForename.Text.Trim(),
+                    Surname = txtSurName.Text.ToUpper().Trim(),
+                    Title = cmbTitle.SelectedItem.ToString(),
+                    Age = int.Parse(txtAge.Text.Trim()),
+                    PhoneNumber = txtTelephone.Text.Trim(),
+                    HouseNumber = txtHouseNumber.Text.Trim(),
+                    Street = txtStreet.Text.Trim(),
+                    TownCity = txtTownCity.Text.Trim(),
+                    PostCode = txtPostCode.Text.Trim(),
+                    Email = txtEmail.Text.Trim(),
+                    MemberShipType = grpMemberShipType.Controls.OfType<RadioButton>()
+                                        .FirstOrDefault(r => r.Checked)?.Text,
+                    AdditionalPerks = string.Join(", ", chkBoxAdditionalPerks.CheckedItems.Cast<string>()),
+                    PaymentMethod = grpPaymentMethod.Controls.OfType<RadioButton>()
+                                        .FirstOrDefault(r => r.Checked)?.Text,
+                    TotalPaymentAmount = CalculateMonthlyCost()
+                };
+
+                Confirmation frmConfirmation = new Confirmation(updatedMember);
                 frmConfirmation.Show();
                 this.Hide();
             }
@@ -383,6 +418,7 @@ namespace fitFusionApp2
             return true;
         }
 
+        //Helper method to get all text boxes recursively from the form and its child controls
         private List<TextBox> GetAllTextBoxes(Control parentControl)
         {
             List<TextBox> textBoxes = new List<TextBox>();
@@ -402,6 +438,7 @@ namespace fitFusionApp2
             return textBoxes;
         }
 
+        // Helper method to check if at least one radio button is selected in a given group box
         private bool HasRadioButtonSelected(GroupBox groupBox)
         {
             foreach (Control control in groupBox.Controls)
@@ -414,6 +451,7 @@ namespace fitFusionApp2
             return false;
         }
 
+        //Helper method to convert control name to friendly field name for error messages
         private string GetFieldName(string controlName)
         {
             // Convert control name to friendly field name
@@ -426,7 +464,6 @@ namespace fitFusionApp2
             }
             return "this field";
         }
-
 
         //*********************************************************************************************************
         // Helper Methods
@@ -574,13 +611,13 @@ namespace fitFusionApp2
 
             return totalCost;
         } // end of private decimal CalculateMonthlyCost()
-
+        // method to update the total cost display
         private void updateTotalCost()
         {
             decimal monthlyCost = CalculateMonthlyCost();
             lblMonthlyCost_Result.Text = "£" + monthlyCost.ToString("F2");
         }
-
+        // method to populate form with member data for editing
         public void PopulateFormWithMemberData(Member populatedMember)
         {
             if (populatedMember == null)
@@ -662,14 +699,12 @@ namespace fitFusionApp2
             updateTotalCost();
         }
 
-
-
         //*********************************************************************************************************
         // button hover Methods
         //*********************************************************************************************************
 
-        // Setup hover events and store original colors
 
+        // method to setup hover events for all buttons on the form
         private void SetupButtonHoverEvents()
         {
             foreach (Control control in this.Controls)

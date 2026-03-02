@@ -60,11 +60,13 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>FitFusionConnectionv2DataSet.xsd</DependentUpon>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Compile>
     <Compile Include="FitFusionDBv2DataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>FitFusionDBv2DataSet.xsd</DependentUpon>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Compile>
     <Compile Include="Models\colorPair.cs" />
     <Compile Include="Models\CommonMethods.cs" />
@@ -121,25 +123,31 @@
     </Compile>
     <None Include="FitFusionConnectionv2DataSet.xsc">
       <DependentUpon>FitFusionConnectionv2DataSet.xsd</DependentUpon>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Include="FitFusionConnectionv2DataSet.xsd">
+    <Content Include="FitFusionConnectionv2DataSet.xsd">
       <Generator>MSDataSetGenerator</Generator>
       <LastGenOutput>FitFusionConnectionv2DataSet.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
-    </None>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="FitFusionConnectionv2DataSet.xss">
       <DependentUpon>FitFusionConnectionv2DataSet.xsd</DependentUpon>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="FitFusionDBv2DataSet.xsc">
       <DependentUpon>FitFusionDBv2DataSet.xsd</DependentUpon>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Include="FitFusionDBv2DataSet.xsd">
+    <Content Include="FitFusionDBv2DataSet.xsd">
       <Generator>MSDataSetGenerator</Generator>
       <LastGenOutput>FitFusionDBv2DataSet.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
-    </None>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="FitFusionDBv2DataSet.xss">
       <DependentUpon>FitFusionDBv2DataSet.xsd</DependentUpon>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">

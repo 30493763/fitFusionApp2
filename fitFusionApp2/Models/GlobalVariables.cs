@@ -10,7 +10,9 @@ namespace fitFusionApp2.Models
 {
     public static class GlobalVariables
     {
-        public static bool editMode = false;
+        //public static bool editMode = false;
+
+        public static bool editMode = true;
 
 
         public static Dictionary<Button, ColorPair> originalButtonColors { get; set; } = new Dictionary<Button, ColorPair>();
