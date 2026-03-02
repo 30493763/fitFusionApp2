@@ -1,0 +1,337 @@
+================================================================================
+                    FITFUSION GYM MEMBERSHIP APPLICATION
+                              USER GUIDE
+================================================================================
+
+INTRODUCTION
+================================================================================
+
+FitFusion is a gym membership management application that helps gym staff 
+register new members and manage their membership details. The application 
+allows you to enter personal information, select membership types (Peak, 
+Off-Peak, or Student), choose payment methods, and add optional perks like 
+personal training or spa treatments. The system automatically calculates 
+monthly membership costs based on the selected options and applies discounts 
+for direct debit payments. All member information is securely stored in a 
+database for future reference and can be edited when needed.
+
+
+HARDWARE AND SOFTWARE REQUIREMENTS
+================================================================================
+
+MINIMUM REQUIREMENTS:
+
+Hardware:
+- Processor: Intel Core i3 or equivalent (1.5 GHz or faster)
+- RAM: 4 GB minimum (8 GB recommended)
+- Hard Drive Space: 500 MB free space for application and database
+- Display: 1024 x 768 screen resolution minimum
+
+Operating System:
+- Windows 7, Windows 8, Windows 10, or Windows 11
+
+Software:
+- .NET Framework 4.7.2 or higher (will be installed automatically if missing)
+- SQL Server 2012 or higher, OR SQL Server Express (free version)
+- Microsoft Visual Studio 2017 or higher (only needed if running from source code)
+
+
+INSTALLATION GUIDE
+================================================================================
+
+STEP 1: INSTALL PREREQUISITES
+
+Install .NET Framework 4.7.2:
+1. If not already installed, download from Microsoft's official website
+2. Run the installer and follow the on-screen instructions
+3. Restart your computer if prompted
+
+Install SQL Server:
+1. Download SQL Server Express (free) from Microsoft's website
+2. During installation, note down the server name (usually localhost\SQLEXPRESS)
+3. Keep the default settings unless you have specific requirements
+
+STEP 2: INSTALL THE APPLICATION
+
+Download the Application:
+1. Download the fitFusionApp2 folder to your computer
+2. Extract the files to a location like C:\Program Files\FitFusion
+
+Configure Database Connection:
+1. Open the App.config file in the application folder
+2. Find the connection string named "FitFusionConnectionv2"
+3. Update it with your SQL Server details if needed
+4. Save and close the file
+
+First Time Setup:
+- The database will be created automatically when you first run the application
+- Sample member data will be added for testing purposes
+
+
+HOW TO START THE APPLICATION
+================================================================================
+
+1. Navigate to the application folder where you installed FitFusion
+2. Double-click on fitFusionApp2.exe to launch the application
+3. The main "Personal Details" form will appear on your screen
+4. The application is now ready to use
+
+
+HOW TO NAVIGATE THROUGH THE APPLICATION
+================================================================================
+
+MAIN FORM - PERSONAL DETAILS
+
+This is the first screen you see when opening the application:
+
+Personal Information Section:
+- Fill in member's title, first name, surname, and age
+- Enter contact details (email and phone number)
+- Complete address information
+
+Membership Options Section:
+- Select one membership type (Peak, Off-Peak, or Student)
+- Choose additional perks by ticking checkboxes
+- Select payment method (Cash or Direct Debit)
+
+Cost Display:
+- The monthly cost updates automatically as you make selections
+- Direct Debit payments receive a 10% discount
+
+Buttons:
+- Sign Up: Proceeds to confirmation page (only works when all fields are completed)
+- Clear: Clears all fields and resets to default values
+- Exit: Closes the application
+
+CONFIRMATION FORM
+
+After clicking "Sign Up," you'll see the confirmation screen:
+
+1. Review all entered information carefully
+2. Check that the monthly cost is correct
+3. Use the buttons to:
+   - Confirm: Save the member to the database
+   - Edit: Go back to make changes
+   - Cancel: Discard the entry and start over
+
+
+DATA ENTRY REQUIREMENTS
+================================================================================
+
+REQUIRED INFORMATION
+
+All fields must be filled in before you can proceed. Here are the specific rules:
+
+1. TITLE:
+   - Must select from dropdown (Mr, Mrs, Ms, Miss, Dr, etc.)
+
+2. FORENAME (FIRST NAME):
+   - Letters and spaces only
+   - No numbers or special characters allowed
+   - Example: John, Mary Jane
+
+3. SURNAME (LAST NAME):
+   - Letters and spaces only
+   - MUST BE IN CAPITAL LETTERS
+   - No numbers or special characters
+   - Example: SMITH, DOE
+
+4. AGE:
+   - Must be a number between 16 and 99
+   - No letters or special characters
+
+5. EMAIL ADDRESS:
+   - Must be in valid email format
+   - Example: john.doe@email.com
+
+6. PHONE NUMBER:
+   - Must be exactly 10 digits
+   - No spaces, dashes, or brackets
+   - Example: 0123456789
+
+7. HOUSE NUMBER:
+   - Numbers only
+   - Example: 123
+
+8. STREET:
+   - Any text allowed
+   - Example: High Street
+
+9. TOWN/CITY:
+   - Any text allowed
+   - Example: Glasgow
+
+10. POSTCODE:
+    - Must be valid UK postcode format
+    - Can include or omit the space
+    - Examples: SW1A 1AA, M1 1AE, G12 8QQ
+
+11. MEMBERSHIP TYPE:
+    - Must select ONE option (Peak, Off-Peak, or Student)
+
+12. PAYMENT METHOD:
+    - Must select ONE option (Cash or Direct Debit)
+
+13. ADDITIONAL PERKS:
+    - Optional - can select none, one, or multiple options
+
+
+HOW TO CLOSE THE APPLICATION
+================================================================================
+
+There are three ways to close the application:
+
+1. USING THE EXIT BUTTON:
+   - Click the "Exit" button on the main form
+   - The application closes immediately
+
+2. USING THE WINDOW CLOSE BUTTON:
+   - Click the X button in the top-right corner
+   - The application closes immediately
+
+3. USING ALT+F4:
+   - Press Alt and F4 keys together
+   - The application closes immediately
+
+IMPORTANT: Any unsaved changes will be lost when you close the application. 
+Always complete the sign-up process and confirm before exiting.
+
+
+COMMON ERRORS AND HOW TO FIX THEM
+================================================================================
+
+ERROR 1: "Please select a title"
+Problem: You haven't selected a title from the dropdown
+Solution: Click the Title dropdown and choose an option (Mr, Mrs, Ms, etc.)
+
+ERROR 2: "Please enter a valid forename (letters and spaces only)"
+Problem: You entered numbers or special characters in the first name field
+Solution: Remove any numbers or symbols, use only letters and spaces
+
+ERROR 3: "Please enter surname in capital letters only"
+Problem: The surname is not in all capital letters
+Solution: Re-type the surname using CAPS LOCK or Shift key for all letters
+
+ERROR 4: "Please enter a valid 10-digit phone number"
+Problem: Phone number is not exactly 10 digits, or contains spaces/dashes
+Solution: Enter exactly 10 digits with no spaces or special characters 
+          (e.g., 0123456789)
+
+ERROR 5: "Age must be at least 16"
+Problem: The age entered is below the minimum requirement
+Solution: Members must be at least 16 years old to join
+
+ERROR 6: "Please enter a valid UK postcode"
+Problem: Postcode format is incorrect
+Solution: Use UK postcode format (e.g., SW1A 1AA, M1 1AE, G12 8QQ)
+
+ERROR 7: "Please enter a valid email address"
+Problem: Email format is incorrect
+Solution: Ensure email follows the format: name@domain.com
+
+ERROR 8: "Please enter a valid house number (numbers only)"
+Problem: House number contains letters or special characters
+Solution: Enter only numbers in the house number field
+
+ERROR 9: "Please select a membership type"
+Problem: No membership option (Peak/Off-Peak/Student) is selected
+Solution: Click one of the radio buttons in the Membership Type section
+
+ERROR 10: "Please select a payment method"
+Problem: No payment option (Cash/Direct Debit) is selected
+Solution: Click one of the radio buttons in the Payment Method section
+
+ERROR 11: Database Connection Error
+Problem: Cannot connect to the database
+Solution: 
+- Check that SQL Server is running
+- Verify the connection string in App.config is correct
+- Contact your IT administrator if problem persists
+
+ERROR 12: Application Won't Start
+Problem: Application fails to launch or shows error message
+Solution:
+- Check that .NET Framework 4.7.2 is installed
+- Try running as Administrator (right-click > Run as Administrator)
+- Check that all files are in the same folder
+- Reinstall the application
+
+ERROR 13: Monthly Cost Not Updating
+Problem: The cost display doesn't change when you select options
+Solution:
+- This is usually temporary - try clicking another field
+- If it persists, click the Clear button and start again
+
+ERROR 14: Clear Button Not Working Properly
+Problem: Some fields don't clear when clicking Clear button
+Solution:
+- Close and restart the application
+- Manually delete content from remaining fields
+
+ERROR 15: Form Fields Are Disabled/Grayed Out
+Problem: Cannot enter information in fields (Edit Mode active)
+Solution:
+- This is normal if editing an existing member
+- If you want to create a new member, restart the application
+
+
+TIPS FOR BEST RESULTS
+================================================================================
+
+1. Always double-check information before clicking Sign Up
+
+2. Use the Clear button to start fresh if you make multiple mistakes
+
+3. Keep the application open while looking up member information
+
+4. Write down member details before entering them to speed up the process
+
+5. Review the monthly cost to ensure all selections are correct
+
+6. Use Direct Debit payment option to give members the 10% discount
+
+7. Save regularly by completing the sign-up process, don't leave forms incomplete
+
+
+MEMBERSHIP PRICING
+================================================================================
+
+BASE MEMBERSHIP COSTS:
+- Peak Membership: £40.00 per month
+- Off-Peak Membership: £25.00 per month
+- Student Membership: £18.00 per month
+
+ADDITIONAL PERKS:
+- Personal Trainer: £15.00 per month
+- Spa Treatments: £20.00 per month
+- Guest Allocation: £10.00 per month
+- On-Site Locker: £5.00 per month
+
+DISCOUNTS:
+- Direct Debit Payment: 10% discount on total amount
+- Cash Payment: No discount
+
+EXAMPLE CALCULATION:
+Student Membership (£18.00)
++ Personal Trainer (£15.00)
++ On-Site Locker (£5.00)
+= £38.00 total
+
+With Direct Debit: £38.00 x 0.9 = £34.20 per month
+With Cash: £38.00 per month
+
+
+SUPPORT AND CONTACT
+================================================================================
+
+If you encounter any problems not covered in this guide, please contact your 
+system administrator or the application development team for assistance.
+
+Application Version: 2.0
+Last Updated: 2024
+Developed for: FitFusion Gym Management
+
+
+================================================================================
+                           END OF USER GUIDE
+================================================================================
