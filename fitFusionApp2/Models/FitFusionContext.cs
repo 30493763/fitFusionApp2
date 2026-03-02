@@ -19,7 +19,7 @@ namespace fitFusionApp2.Models
         }
     }// end of FitFusionContext:DbContext
 
-    public class FitFusionDatabaseInitializer : DropCreateDatabaseIfModelChanges<FitFusionContext>
+    public class FitFusionDatabaseInitializer : CreateDatabaseIfNotExists<FitFusionContext>
     {
         protected override void Seed(FitFusionContext context)
         {
